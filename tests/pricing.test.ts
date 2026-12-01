@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {calculateUnit,calculateQuote,complexityFactor,classifyUrgency,manualUnitCents,formatBRL} from '../src/pricing/engine.ts';
+const input={monthlyTarget:'3000',billableHours:'120',hoursPerUnit:'8',scores:[2,2,2,2,2],urgency:'48h' as const,extras:[{kind:'percent' as const,value:'10'},{kind:'fixed' as const,value:'30'}]};
+test('exemplo de metodologia: 459 reais',()=>{const r=calculateUnit(input);assert.equal(r.unitCents,45900n);assert.equal(r.baseCents+r.complexityCents+r.urgencyCents+r.extrasCents,r.unitCents)});
+test('faixas de complexidade',()=>{for(const [s,f] of [[[1,1,1,1,1],'1'],[[1,1,1,2,2],'1'],[[1,1,2,2,2],'1.5'],[[2,2,2,2,3],'1.5'],[[2,2,2,3,3],'2'],[[3,3,3,3,3],'2']] as const)assert.equal(complexityFactor(s),f)});
+test('limites de urgência',()=>{assert.equal(classifyUrgency(72,false),'72h');assert.equal(classifyUrgency(72.001,false),'normal');assert.equal(classifyUrgency(48,false),'48h');assert.equal(classifyUrgency(24,false),'24h');assert.equal(classifyUrgency(8,true),'same-day');assert.throws(()=>classifyUrgency(24,true))});
+test('exemplo comercial: 440 reais',()=>{assert.equal(calculateQuote([{quantity:'5',unitCents:8000n}],[{kind:'percent',value:'10'}],[{kind:'fixed',value:'20'}],[{kind:'percent',value:'5'}]).totalCents,44000n)});
+test('half-up e quantidade fracionária',()=>{assert.equal(manualUnitCents('1.005'),101n);assert.equal(calculateQuote([{quantity:'1.5',unitCents:101n}]).totalCents,152n)});
+test('percentuais sem composição',()=>{assert.equal(calculateQuote([{quantity:'1',unitCents:10000n}],[{kind:'percent',value:'10'},{kind:'percent',value:'10'}]).totalCents,12000n)});
+test('validação de dados inválidos',()=>{assert.throws(()=>calculateUnit({...input,billableHours:'0'}));assert.throws(()=>calculateUnit({...input,scores:[1,2]}));assert.throws(()=>manualUnitCents('-1'));assert.throws(()=>calculateQuote([{quantity:'0',unitCents:100n}]));assert.throws(()=>calculateQuote([{quantity:'1',unitCents:100n}],[],[],[{kind:'fixed',value:'2'}]))});
+test('formatação sem conversão para float',()=>assert.equal(formatBRL(123456789n),'R$ 1.234.567,89'));
