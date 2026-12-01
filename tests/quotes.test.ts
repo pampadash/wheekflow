@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {emptyProfile,newQuote,blankItem,totals,issue,revise,nextNumber,filename,address,location} from '../src/quotes/model.ts'
+const draft=()=>{const p=emptyProfile(),q=newQuote(p);q.number='ORC-2026-0001';q.provider.name='Prestador fictício';q.client.name='Cliente fictício';q.items=[{...blankItem(p),name:'Arte',quantity:'5',manualPrice:'80'}];return q}
+test('itens e ajustes repetíveis reconciliam o total',()=>{const q=draft();q.increases=[{id:'a',description:'Ajuste',kind:'percent',value:'10'}];q.fees=[{id:'b',description:'Taxa',kind:'fixed',value:'20'}];q.discounts=[{id:'c',description:'Desconto',kind:'percent',value:'5'}];assert.equal(totals(q).total,44000n);q.fees=[];assert.equal(totals(q).total,42000n)})
+test('snapshot independente de alterações posteriores',()=>{const q=draft(),r=issue(q);q.items[0].manualPrice='100';q.provider.name='Outro';assert.equal(r.totals.total,'40000');assert.equal(r.quote.provider.name,'Prestador fictício')})
+test('revisão monotônica e nome de arquivo',()=>{const r=issue(draft());const q=revise(r,[r]);assert.equal(q.revision,2);assert.equal(filename(q),'ORC-2026-0001-R02.pdf');assert.equal(nextNumber([r],2026),'ORC-2026-0002')})
+test('endereços opcionais sem separadores órfãos',()=>{const p=emptyProfile().party;p.city='Belém';p.street='Rua fictícia';assert.equal(address(p),'Rua fictícia');assert.equal(location(p),'Belém')})
+test('emissão rejeita identificação incompleta',()=>{const q=draft();q.client.name='';assert.throws(()=>issue(q))})
