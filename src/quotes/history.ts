@@ -3,6 +3,7 @@ import {issue,revise,uid,nextNumber,type Issued,type Quote} from './model.ts'
 export const MAX_QUOTES=10,MAX_VERSIONS=10
 export type TrashEntry={record:Issued;deletedAt:string;whole:boolean}
 export const allRecords=(s:Workspace)=>[...s.history,...(s.trash??[]).map(t=>t.record)]
+const highWater=(s:Workspace,number:string)=>s.revisionHighWater&&Object.hasOwn(s.revisionHighWater,number)?s.revisionHighWater[number]:0
 export const groupCount=(s:Workspace)=>new Set(s.history.map(r=>r.quote.number)).size
 export const groupVersions=(s:Workspace,number:string)=>s.history.filter(r=>r.quote.number===number)
 export function requireNewSlot(s:Workspace){if(groupCount(s)>=MAX_QUOTES)throw new Error('Limite de 10 orçamentos ativos. Mova um orçamento para a lixeira antes de criar outro.')}
@@ -13,7 +14,7 @@ export function revisionDraft(s:Workspace,id:string):Quote{
  const r=s.history.find(x=>x.id===id);if(!r)throw new Error('A versão de origem não está ativa.')
  requireVersionSlot(s,r.quote.number)
  const q=revise(r,allRecords(s))
- const high=s.revisionHighWater?.[r.quote.number]??0
+ const high=highWater(s,r.quote.number)
  return {...q,revision:Math.max(q.revision,high+1),revisionSource:id}
 }
 export function duplicateDraft(s:Workspace,r:Issued):Quote{
@@ -27,7 +28,7 @@ export function emitWorkspace(s:Workspace):{state:Workspace;record:Issued}{
   const source=s.history.find(r=>r.id===q.revisionSource)
   if(!source||source.quote.number!==q.number)throw new Error('A versão de origem não está ativa. Inicie uma revisão pelo histórico.')
   requireVersionSlot(s,q.number)
-  if(q.revision<=Math.max(s.revisionHighWater?.[q.number]??0,...related.map(r=>r.quote.revision)))throw new Error('Esta revisão está desatualizada. Crie outra a partir do histórico.')
+  if(q.revision<=Math.max(highWater(s,q.number),...related.map(r=>r.quote.revision)))throw new Error('Esta revisão está desatualizada. Crie outra a partir do histórico.')
  }else{
   if(related.length||q.revision!==1)throw new Error('Identificação já utilizada. Use Revisar no histórico ou informe outro número.')
   requireNewSlot(s)

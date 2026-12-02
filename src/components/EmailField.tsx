@@ -1,0 +1,13 @@
+import {useState} from 'react'
+import {SearchChoice} from './Floating.tsx'
+export const emailDomains=['gmail.com','outlook.com','hotmail.com','live.com','icloud.com','yahoo.com','yahoo.com.br','proton.me','protonmail.com','uol.com.br','bol.com.br','terra.com.br','aol.com','msn.com','me.com','gmx.com']
+export function emailLocalEdit(s:string):string|null{return s.length<=64&&/^[A-Za-z0-9.!#$%&'*+\/=?^_\x60{|}~-]*$/.test(s)?s:null}
+export function emailDomainEdit(s:string):string|null{return s.length<=253&&/^[A-Za-z0-9.-]*$/.test(s)?s.toLowerCase():null}
+export function splitEmail(s:string):{local:string;domain:string}{const i=s.indexOf('@');return i<0?{local:s,domain:''}:{local:s.slice(0,i),domain:s.slice(i+1)}}
+export function EmailField({value,onChange,error,full}:{value:string;onChange:(v:string)=>void;error?:string;full:boolean}){
+ const {local,domain}=splitEmail(value),[custom,setCustom]=useState(false),[blocked,setBlocked]=useState('')
+ const isCustom=custom||!!domain&&!emailDomains.includes(domain)
+ const choose=(v:string)=>{setBlocked('');if(v==='custom'){setCustom(true);onChange(local+'@');return}setCustom(false);onChange(v?local+'@'+v:local)}
+ const update=(l:string,d:string)=>onChange(l||d?(d?l+'@'+d:l):'')
+ return <div className={full?'email-field party-field-full':'email-field'}><label>Parte inicial do e-mail (opcional)<input inputMode="email" value={local} aria-invalid={!!error||!!blocked} onChange={e=>{const raw=e.target.value;if(raw.includes('@')){const p=splitEmail(raw);if(emailLocalEdit(p.local)===null||emailDomainEdit(p.domain)===null){setBlocked('Formato de e-mail não permitido.');return}setCustom(!!p.domain&&!emailDomains.includes(p.domain));setBlocked('');update(p.local,p.domain);return}const v=emailLocalEdit(raw);if(v===null){setBlocked('Use caracteres permitidos, sem espaços.');return}setBlocked('');update(v,domain)}}/></label>{blocked&&<small className="field-error" role="alert">{blocked}</small>}<SearchChoice label="Domínio do e-mail" value={isCustom?'custom':domain} options={[{value:'',label:'Sem domínio'},...emailDomains.map(d=>({value:d,label:'@'+d})),{value:'custom',label:'Personalizado'}]} onChange={choose}/>{isCustom&&<label>Domínio personalizado<div className="custom-domain"><span aria-hidden="true">@</span><input aria-label="Domínio após arroba" value={domain} onChange={e=>{const v=emailDomainEdit(e.target.value);if(v===null){setBlocked('Domínio: use letras, números, pontos e hífens.');return}setBlocked('');onChange(local+'@'+v)}}/></div></label>}{error&&<small className="field-error" role="alert">{error}</small>}{value&&<button type="button" onClick={()=>{setCustom(false);setBlocked('');onChange('')}}>Limpar e-mail</button>}</div>
+}
