@@ -21,3 +21,5 @@
 - Motor de PDF direto candidato, definição A4 multipágina e fontes abertas carregadas localmente; quatro testes estruturais.
 
 - Validação local de CPF/CNPJ, CEP, e-mail, telefone e números; formatação compartilhada da saída documental, compatibilidade com dados legados.
+
+- Restringe número de endereço a algarismos, expande e-mail PF e valida DDD por lista local oficial.

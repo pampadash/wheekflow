@@ -12,6 +12,11 @@ export function cnpjValid(s:string):boolean {
   return digit(12)===Number(s[12])&&digit(13)===Number(s[13])
 }
 export const cepValid=(s:string)=>/^\d{8}$/.test(s)
+// Códigos Nacionais em uso (MCom, atualização de 27/10/2026).
+// https://www.gov.br/mcom/pt-br/noticias/2026/agosto/saiba-a-importancia-da-discagem-direta-a-distancia-ddd
+const validDDDs=new Set('11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' '))
+export const dddValid=(s:string):boolean=>validDDDs.has(s)
+export const addressNumberEdit=(s:string):string|null=>/[^0-9]/.test(s)?null:s
 export function emailValid(s:string):boolean {
   if(s.length>254||/\s/.test(s))return false
   const parts=s.split('@');if(parts.length!==2)return false
@@ -64,10 +69,11 @@ export function partyErrors(p:Party):Record<string,string>{
   if(p.document!==''&&(doc===null||!(p.kind==='PF'?cpfValid(doc):cnpjValid(doc))))errors.document=p.kind==='PF'?'CPF deve ter 11 algarismos e dígitos verificadores válidos.':'CNPJ deve ter 14 caracteres e dígitos verificadores válidos.'
   const cep=digitsEdit(p.cep,8,'-')
   if(p.cep!==''&&(cep===null||!cepValid(cep)))errors.cep='CEP deve ter exatamente 8 algarismos.'
+  if(addressNumberEdit(p.number)===null)errors.number='Número do endereço deve conter apenas algarismos.'
   if(p.email!==''&&!emailValid(p.email))errors.email='Informe um e-mail válido, sem espaços.'
   const {ddd,number,legacy}=mobileParts(p)
   if(legacy)errors.phone='Revise ou remova o telefone antigo antes de emitir.'
-  if(ddd||number){if(!/^\d{2}$/.test(ddd))errors.ddd='Informe exatamente 2 algarismos.';if(!/^\d{8}$/.test(number))errors.phoneNumber='Informe exatamente 8 algarismos finais.'}
+  if(ddd||number){if(!/^\d{2}$/.test(ddd))errors.ddd='Informe exatamente 2 algarismos.';else if(!dddValid(ddd))errors.ddd='DDD não está entre os códigos em uso no Brasil.';if(!/^\d{8}$/.test(number))errors.phoneNumber='Informe exatamente 8 algarismos finais.'}
   return errors
 }
 export function normalizedParty(p:Party,label:string):Party {

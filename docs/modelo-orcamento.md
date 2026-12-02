@@ -38,3 +38,6 @@ Implementação candidata pdfmake 0.3.15, tabelas com headerRows e linhas quebr�
 
 ## D15 — Formatação de dados pessoais
 CPF xxx.xxx.xxx-xx, CNPJ xx.xxx.xxx/xxxx-xx (aceita alfanumérico na base), CEP xxxxx-xxx e celular brasileiro +55 (xx) 9 xxxx-xxxx. Campos opcionais; DDD e últimos 8 algarismos separados, sem prefixos no editor. Nome profissional/fantasia opcional. Localidade atual manual e independente dos demais campos. Sem consulta cadastral. Registros legados permanecem legíveis; novas emissões e revisões validam os campos.
+
+## D16 — Correção de campos
+Número de endereço opcional, exclusivamente algarismos (substitui a regra anterior de aceitar letras/S/N); e-mail PF ocupa duas colunas no editor, PJ mantém uma. DDD deve constar na lista de 67 códigos brasileiros em uso; validação local, sem inferir localidade. Dados históricos não são alterados; novas emissões/revisões exigem correção de preenchimento inválido.

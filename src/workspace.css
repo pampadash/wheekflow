@@ -40,3 +40,6 @@ button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid 
 @media print{.workspace .page-content{display:block!important;margin:0!important;padding:0!important}.workspace .page-content>section>p{display:none!important}.workspace .quote-document{animation:none!important;transform:none!important}}
 
 .field-error{color:var(--ink);font-size:12px;font-weight:500}.field-hint{font-size:12px;color:var(--muted)}input[aria-invalid=true]{border-style:dashed;border-color:var(--ink)}.phone-fields{grid-column:1/-1;margin:0;padding:0}.phone-grid{display:grid;grid-template-columns:minmax(70px,.36fr) minmax(0,1fr);gap:12px}.locality-hint{grid-column:1/-1;color:var(--muted)}.legacy-phone p{margin:6px 0}.phone-fields legend{font-size:13px;margin-bottom:6px}
+
+/* E-mail PF ocupa a linha completa; PJ conserva a coluna padrão. */
+.fields>.party-field-full{grid-column:1/-1;min-width:0}
