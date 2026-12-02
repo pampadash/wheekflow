@@ -29,3 +29,6 @@ Permitir adição e remoção de itens, acréscimos, taxas, descontos, parcelas,
 
 ## Compatibilidade documental
 Novas emissões usam documentVersion:2. Snapshots existentes com documentVersion:1 permanecem com a renderização histórica e unidade legada. Rascunhos/modelos antigos podem manter a propriedade unit opcional, ignorada na interface e na saída V2; não destruir informações armazenadas. A prévia segue a estrutura V2, mas impressão multipágina, rodapé e fidelidade ainda precisam de validação. Não distribuir fontes proprietárias. O motor matemático permanece inalterado.
+
+## Ajuste de cabeçalho V2 — D14
+Por solicitação do responsável, logo opcional à esquerda do conjunto ORÇAMENTO/identificador e Revisão, alinhada à altura das duas linhas; proporção preservada, sem deformação. A linha azul ocupa a largura do cabeçalho sob o conjunto; datas abaixo. Sem logo, título ocupa toda a largura. Não alterar os demais campos da V2. Área nominal quadrada de 63,48 pt derivada da altura tipográfica (27 pt × 1,12 × 2 + 3 pt), com contenção para logos não quadradas. Validar em prévia e impressão.

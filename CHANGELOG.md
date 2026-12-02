@@ -12,3 +12,6 @@
 
 - Modelo documental V2, sem coluna de unidade nas novas emissões, preservando snapshots V1.
 - Memória de cálculo por unidade no editor e compatibilidade de versões documentais.
+
+- Cabeçalho V2 com marca à esquerda do bloco de título/revisão e omissão do espaço quando ausente.
+- Transições e entrada discreta das páginas, respeitando movimento reduzido e impressão estática.
