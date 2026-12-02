@@ -4,7 +4,7 @@ import {normalizedParty,formatCep} from './validation.ts'
 export type Party={kind:'PF'|'PJ';name:string;tradeName:string;representative:string;document:string;email:string;phone:string;phoneDDD?:string;phoneNumber?:string;street:string;number:string;complement:string;district:string;cep:string;city:string;state:string;country:string}
 export type Adjustment=Extra & {id:string;description:string}
 export type Item={id:string;kind:'service'|'product';name:string;description:string;unit?:string;quantity:string;mode:'manual'|'calculated';manualPrice:string;pricing:PricingInput}
-export type Quote={id:string;number:string;revision:number;issuedOn:string;validUntil:string;provider:Party;client:Party;logo:string;title:string;category:string;scope:string;items:Item[];increases:Adjustment[];fees:Adjustment[];discounts:Adjustment[];payment:string;paymentParts:string[];deadline:string;deliverables:string[];observations:string}
+export type Quote={id:string;number:string;revision:number;revisionSource?:string;issuedOn:string;validUntil:string;provider:Party;client:Party;logo:string;title:string;category:string;scope:string;items:Item[];increases:Adjustment[];fees:Adjustment[];discounts:Adjustment[];payment:string;paymentParts:string[];deadline:string;deliverables:string[];observations:string}
 export type Profile={party:Party;logo:string;monthlyTarget:string;billableHours:string}
 export type Template={id:string;name:string;item:Item}
 export type Issued={id:string;quote:Quote;createdAt:string;methodVersion:1;documentVersion:1|2;totals:{units:string[];items:string[];increases:string[];fees:string[];discounts:string[];subtotal:string;total:string}}

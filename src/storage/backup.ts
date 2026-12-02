@@ -26,7 +26,7 @@ function extra(x:unknown):Extra{const e=obj(x);return {kind:choice(e.kind,['fixe
 function adjustment(x:unknown):Adjustment{const a=obj(x);return {...extra(a),id:str(a.id),description:str(a.description)}}
 function pricing(x:unknown):PricingInput{const p=obj(x);const scores=list(p.scores,s=>{if(s!==1&&s!==2&&s!==3)return invalid();return s});if(scores.length!==5)return invalid();return {monthlyTarget:str(p.monthlyTarget),billableHours:str(p.billableHours),hoursPerUnit:str(p.hoursPerUnit),scores,urgency:choice(p.urgency,['normal','72h','48h','24h','same-day']),extras:list(p.extras,extra)}}
 function item(x:unknown):Item{const i=obj(x);return {id:str(i.id),kind:choice(i.kind,['service','product']),name:str(i.name),description:str(i.description),...(i.unit===undefined?{}:{unit:str(i.unit)}),quantity:str(i.quantity),mode:choice(i.mode,['manual','calculated']),manualPrice:str(i.manualPrice),pricing:pricing(i.pricing)}}
-function quote(x:unknown):Quote{const q=obj(x);return {id:str(q.id),number:str(q.number),revision:positiveInt(q.revision),issuedOn:str(q.issuedOn),validUntil:str(q.validUntil),provider:party(q.provider),client:party(q.client),logo:logo(q.logo),title:str(q.title),category:str(q.category),scope:str(q.scope),items:unique(list(q.items,item)),increases:unique(list(q.increases,adjustment)),fees:unique(list(q.fees,adjustment)),discounts:unique(list(q.discounts,adjustment)),payment:str(q.payment),paymentParts:q.paymentParts===undefined?[]:list(q.paymentParts,str),deadline:str(q.deadline),deliverables:list(q.deliverables,str),observations:str(q.observations)}}
+function quote(x:unknown):Quote{const q=obj(x);return {id:str(q.id),number:str(q.number),revision:positiveInt(q.revision),...(q.revisionSource===undefined?{}:{revisionSource:str(q.revisionSource)}),issuedOn:str(q.issuedOn),validUntil:str(q.validUntil),provider:party(q.provider),client:party(q.client),logo:logo(q.logo),title:str(q.title),category:str(q.category),scope:str(q.scope),items:unique(list(q.items,item)),increases:unique(list(q.increases,adjustment)),fees:unique(list(q.fees,adjustment)),discounts:unique(list(q.discounts,adjustment)),payment:str(q.payment),paymentParts:q.paymentParts===undefined?[]:list(q.paymentParts,str),deadline:str(q.deadline),deliverables:list(q.deliverables,str),observations:str(q.observations)}}
 function date(s:string):boolean{if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s}
 function issued(x:unknown):Issued{const r=obj(x),q=quote(r.quote),stored=obj(r.totals);if(r.methodVersion!==1||(r.documentVersion!==1&&r.documentVersion!==2)||!date(q.issuedOn)||!date(q.validUntil))return invalid()
  const createdAt=str(r.createdAt);if(!Number.isFinite(Date.parse(createdAt)))return invalid()
@@ -41,10 +41,13 @@ export function parseBackup(text:string):Workspace{
  let raw:unknown;try{raw=JSON.parse(text)}catch{return invalid()}
  const root=obj(raw);if(root.format!=='wheekflow'||root.version!==1)return invalid()
  const data=obj(root.data),history=unique(list(data.history,issued))
- if(new Set(history.map(r=>JSON.stringify([r.quote.number,r.quote.revision]))).size!==history.length)return invalid()
- return {profile:profile(data.profile),draft:quote(data.draft),history,templates:unique(list(data.templates,template))}
+ const trash=data.trash===undefined?undefined:list(data.trash,x=>{const t=obj(x),deletedAt=str(t.deletedAt);if(!Number.isFinite(Date.parse(deletedAt))||typeof t.whole!=='boolean')return invalid();return {record:issued(t.record),deletedAt,whole:t.whole}})
+ const retained=unique([...history,...(trash??[]).map(t=>t.record)])
+ const revisionHighWater=data.revisionHighWater===undefined?undefined:Object.fromEntries(Object.entries(obj(data.revisionHighWater)).map(([k,v])=>[str(k),positiveInt(v)]))
+ if(new Set(retained.map(r=>JSON.stringify([r.quote.number,r.quote.revision]))).size!==retained.length)return invalid()
+ return {profile:profile(data.profile),draft:quote(data.draft),history,templates:unique(list(data.templates,template)),...(trash===undefined?{}:{trash}),...(revisionHighWater===undefined?{}:{revisionHighWater})}
 }
 export async function verifyBackupImages(state:Workspace):Promise<void>{
- const logos=new Set([state.profile.logo,state.draft.logo,...state.history.map(r=>r.quote.logo)].filter(Boolean))
+ const logos=new Set([state.profile.logo,state.draft.logo,...state.history.map(r=>r.quote.logo),...(state.trash??[]).map(t=>t.record.quote.logo)].filter(Boolean))
  for(const logo of logos){const image=new Image();image.src=logo;try{await image.decode()}catch{return invalid()}if(!image.naturalWidth||!image.naturalHeight||image.naturalWidth*image.naturalHeight>16000000)return invalid()}
 }

@@ -1,5 +1,6 @@
 import type {Profile,Quote,Issued,Template} from '../quotes/model.ts'
-export type Workspace={profile:Profile;draft:Quote;history:Issued[];templates:Template[]}
+import type {TrashEntry} from '../quotes/history.ts'
+export type Workspace={profile:Profile;draft:Quote;history:Issued[];templates:Template[];trash?:TrashEntry[];revisionHighWater?:Record<string,number>}
 export type StoredWorkspace={format:'wheekflow-workspace';revision:string;state:Workspace}
 const DB='wheekflow-local',STORE='workspace',KEY='current'
 export class StorageConflict extends Error {

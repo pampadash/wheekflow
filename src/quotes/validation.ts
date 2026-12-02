@@ -15,6 +15,7 @@ export const cepValid=(s:string)=>/^\d{8}$/.test(s)
 // Códigos Nacionais em uso (MCom, atualização de 27/10/2026).
 // https://www.gov.br/mcom/pt-br/noticias/2026/agosto/saiba-a-importancia-da-discagem-direta-a-distancia-ddd
 const validDDDs=new Set('11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' '))
+export const dddOptions=Array.from(validDDDs)
 export const dddValid=(s:string):boolean=>validDDDs.has(s)
 // A edição aceita os estados intermediários S e S/; a emissão exige S/N completo.
 export function addressNumberEdit(s:string):string|null {
