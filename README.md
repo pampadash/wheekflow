@@ -23,4 +23,7 @@ A branch inclui pdfmake e fontes Fontsource. O lockfile já foi versionado; util
 Documentos brasileiros e contatos opcionais são validados localmente quando preenchidos, na nova emissão. O sistema não consulta cadastros nem confirma titularidade ou existência. O lockfile do motor PDF foi registrado em f4f9fc7; npm install não é necessário se as dependências já estiverem atualizadas.
 
 ## Concorrência local
-O IndexedDB v2 impede sobrescrita por uma aba desatualizada. Em conflito, exporte o estado não salvo e recarregue os dados persistidos; não há mesclagem automática. Feche versões antigas antes de atualizar. Com Vite dev, o teste isolado está em `/tests/browser/storage.html`; utiliza banco aleatório exclusivo, excluído ao final. Não é incluído no build de produção.
+O IndexedDB v3 impede sobrescrita por uma aba desatualizada. Em conflito, exporte o estado não salvo e recarregue os dados persistidos; não há mesclagem automática. Feche versões antigas antes de atualizar. Com Vite dev, o teste isolado está em `/tests/browser/storage.html`; utiliza banco aleatório exclusivo, excluído ao final. Não é incluído no build de produção.
+
+## Histórico e lixeira
+10 orçamentos ativos, até 10 versões ativas por orçamento. Excluir move à lixeira; restaurar verifica vagas; purga é definitiva. Backups incluem a lixeira. Se um backup exceder os limites ativos, a importação será rejeitada sem substituir dados. Feche abas antigas antes de migrar o banco.

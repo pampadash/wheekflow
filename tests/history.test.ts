@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {emptyProfile,newQuote,issue} from '../src/quotes/model.ts'
-import {emitWorkspace,moveToTrash,restoreTrash,purgeTrash,revisionDraft,groupCount,duplicateDraft} from '../src/quotes/history.ts'
+import {emitWorkspace,moveToTrash,restoreTrash,purgeTrash,revisionDraft,groupCount,duplicateDraft,verifyCapacity} from '../src/quotes/history.ts'
 import type {Workspace} from '../src/storage/local.ts'
 import {parseBackup} from '../src/storage/backup.ts'
 function fixture():Workspace{const profile=emptyProfile(),draft=newQuote(profile);draft.number='A';draft.provider.name='P';draft.client.name='C';draft.items[0].name='Arte';draft.items[0].manualPrice='10';return {profile,draft,history:[],templates:[]}}
@@ -10,3 +10,6 @@ test('dez versões ativas e revisão a partir de versão antiga, sem reutilizar 
 test('lixeira individual, exclusão do grupo e restauração mantêm registros independentes',()=>{let s=emitWorkspace(fixture()).state;const first=s.history[0];s=emitWorkspace({...s,draft:revisionDraft(s,first.id)}).state;const second=s.history[0];s=moveToTrash(s,first.id,false);s=moveToTrash(s,second.id,true);assert.equal(s.history.length,0);assert.equal(s.trash?.length,2);s=restoreTrash(s,second.id,true);assert.equal(s.history.length,1);assert.equal(s.trash?.[0].record.id,first.id);s=restoreTrash(s,first.id,false);assert.equal(s.history.length,2);assert.equal(s.trash?.length,0)})
 test('revisão rejeita origem removida e identificação alterada',()=>{let s=emitWorkspace(fixture()).state;const id=s.history[0].id,q=revisionDraft(s,id);assert.throws(()=>emitWorkspace({...s,draft:{...q,number:'B'}}));s=moveToTrash(s,id,false);assert.throws(()=>emitWorkspace({...s,draft:q}))})
 test('backup inclui lixeira e contador de revisões; legado continua legível',()=>{let s=emitWorkspace(fixture()).state;const id=s.history[0].id;s=moveToTrash(s,id,true);const restored=parseBackup(JSON.stringify({format:'wheekflow',version:1,data:s}));assert.equal(restored.trash?.[0].record.id,id);assert.equal(restored.revisionHighWater?.A,1);assert.equal(restored.history.length,0)})
+
+test('backup acima da capacidade ativa é recusado sem truncar os dados',()=>{const s=fixture();const r=issue(s.draft);s.history=Array.from({length:11},(_,i)=>({...r,id:'id'+i,quote:{...r.quote,number:'Q'+i}}));assert.throws(()=>verifyCapacity(s));assert.throws(()=>parseBackup(JSON.stringify({format:'wheekflow',version:1,data:s})))})
+test('purga integral não elimina versões ativas nem mantém contador de grupo inexistente',()=>{let s=emitWorkspace(fixture()).state;const id=s.history[0].id;s=moveToTrash(s,id,true);s=purgeTrash(s,id,true);assert.equal(s.history.length,0);assert.equal(s.trash?.length,0);assert.equal(Object.hasOwn(s.revisionHighWater??{},'A'),false)})

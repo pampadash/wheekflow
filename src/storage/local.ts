@@ -16,16 +16,16 @@ function readRecord(value:unknown):StoredWorkspace|undefined{
 }
 function open(databaseName:string):Promise<IDBDatabase>{
  return new Promise((resolve,reject)=>{
-  const r=indexedDB.open(databaseName,2)
+  const r=indexedDB.open(databaseName,3)
   let blocked=false
-  r.onupgradeneeded=()=>{
+  r.onupgradeneeded=event=>{
    const db=r.result,tx=r.transaction!
    const store=db.objectStoreNames.contains(STORE)?tx.objectStore(STORE):db.createObjectStore(STORE)
    const get=store.get(KEY)
    get.onsuccess=()=>{
     if(get.result!==undefined){
-     // Migração atômica do workspace V1; o conteúdo original não é transformado.
-     store.put({format:'wheekflow-workspace',revision:crypto.randomUUID(),state:get.result},KEY)
+     // V1: envelope novo. V2: preservar o conteúdo, renovar revisão e impedir cliente antigo.
+     try{const state=event.oldVersion===1?get.result:readRecord(get.result)!.state;store.put({format:'wheekflow-workspace',revision:crypto.randomUUID(),state},KEY)}catch{tx.abort()}
     }
    }
   }

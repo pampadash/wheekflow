@@ -1,6 +1,7 @@
 import {checkQuote,type Party,type Profile,type Item,type Adjustment,type Quote,type Issued,type Template} from '../quotes/model.ts'
 import type {Extra,PricingInput} from '../pricing/engine.ts'
 import type {Workspace} from './local.ts'
+import {verifyCapacity} from '../quotes/history.ts'
 
 export const MAX_BACKUP_BYTES=32*1024*1024
 function invalid():never{throw new Error('Backup inválido, incompatível ou inconsistente. Nenhum dado foi substituído.')}
@@ -45,7 +46,8 @@ export function parseBackup(text:string):Workspace{
  const retained=unique([...history,...(trash??[]).map(t=>t.record)])
  const revisionHighWater=data.revisionHighWater===undefined?undefined:Object.fromEntries(Object.entries(obj(data.revisionHighWater)).map(([k,v])=>[str(k),positiveInt(v)]))
  if(new Set(retained.map(r=>JSON.stringify([r.quote.number,r.quote.revision]))).size!==retained.length)return invalid()
- return {profile:profile(data.profile),draft:quote(data.draft),history,templates:unique(list(data.templates,template)),...(trash===undefined?{}:{trash}),...(revisionHighWater===undefined?{}:{revisionHighWater})}
+ const result={profile:profile(data.profile),draft:quote(data.draft),history,templates:unique(list(data.templates,template)),...(trash===undefined?{}:{trash}),...(revisionHighWater===undefined?{}:{revisionHighWater})}
+ verifyCapacity(result);return result
 }
 export async function verifyBackupImages(state:Workspace):Promise<void>{
  const logos=new Set([state.profile.logo,state.draft.logo,...state.history.map(r=>r.quote.logo),...(state.trash??[]).map(t=>t.record.quote.logo)].filter(Boolean))

@@ -92,3 +92,8 @@ export function normalizedParty(p:Party,label:string):Party {
   const {ddd,number}=mobileParts(p)
   return {...p,number:addressNumberEdit(p.number)??p.number,document:documentEdit(p.kind,p.document)??p.document,cep:digitsEdit(p.cep,8,'-')??p.cep,phone:'',phoneDDD:ddd,phoneNumber:number}
 }
+
+export const emailDomains=['gmail.com','outlook.com','hotmail.com','live.com','icloud.com','yahoo.com','yahoo.com.br','proton.me','protonmail.com','uol.com.br','bol.com.br','terra.com.br','aol.com','msn.com','me.com','gmx.com']
+export function emailLocalEdit(s:string):string|null{return s.length<=64&&/^[A-Za-z0-9.!#$%&'*+\/=?^_\x60{|}~-]*$/.test(s)?s:null}
+export function emailDomainEdit(s:string):string|null{return s.length<=253&&/^[A-Za-z0-9.-]*$/.test(s)?s.toLowerCase():null}
+export function splitEmail(s:string):{local:string;domain:string}{const i=s.indexOf('@');return i<0?{local:s,domain:''}:{local:s.slice(0,i),domain:s.slice(i+1)}}

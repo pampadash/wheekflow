@@ -59,3 +59,5 @@ button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid 
 @media screen and (max-width:760px){.split-workspace{grid-template-columns:1fr}.split-workspace>.editor-scroll,.split-workspace>.summary-panel{max-height:72dvh;overflow:auto;overscroll-behavior:contain}}
 @media screen and (prefers-reduced-motion:no-preference){.floating-dialog[open]{animation:workspace-enter 160ms ease-out}}
 @media print{.floating-dialog,.history-group>summary,.history-group>.actions,.history-group{display:none!important}.split-workspace,.editor-scroll,.summary-panel{height:auto!important;max-height:none!important;overflow:visible!important}}
+
+.floating-dialog input,.floating-dialog button{min-width:0}.email-field .search-choice{margin-top:3px}.email-field>button{justify-self:start}.split-workspace .summary-panel .commercial-preview h4{margin:12px 0 4px}.split-workspace .summary-panel .commercial-preview p{margin:5px 0}.editor-scroll:focus-visible,.summary-panel:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}

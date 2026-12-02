@@ -27,3 +27,6 @@
 - Proteção contra sobrescrita entre abas com revisão transacional do IndexedDB, migração V1 e recuperação por backup/recarga.
 
 - Modelos editáveis e duplicáveis, descrições de escopo predefinidas sem preços arbitrários e guia unificado ampliado.
+
+- Seletores pesquisáveis de contato, avisos de campo, modais, prévia comercial e painéis com rolagem independente.
+- Histórico agrupado, limites de 10/10 ativos, lixeira, revisões vinculadas e backup compatível; IndexedDB v3.
