@@ -34,3 +34,5 @@
 - Minutas legais estáticas, navegação institucional e tema compartilhado; checklist de homologação.
 
 - Reforço de capacidade em históricos legados e correção de colagem de e-mail completo.
+
+- Página inicial com narrativa animada, marca, navegação flutuante e indicador de página; base editorial para refinamento.

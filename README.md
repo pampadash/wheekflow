@@ -33,3 +33,6 @@ Minutas estáticas em `/termos/`, `/privacidade/` e `/cookies/` (não vigentes).
 
 ## CI
 Workflow `.github/workflows/wheekflow-ci.yml`. O job fica bloqueado até `WHEEKFLOW_CI_ENABLED=true` nas variáveis do repositório. Antes de ativar, verificar saldo incluído e orçamento que bloqueie gastos adicionais. Uma execução ignorada não valida o código. Exigir job efetivamente aprovado no SHA do PR antes de merge estável.
+
+## Experiência visual
+Abertura e navegação baseadas na linguagem editorial final do CRONOSSOM V11. Movimento por rolagem nativa, sem WebGL/vídeo/novas dependências. Homologação visual em ambos os temas pendente.
