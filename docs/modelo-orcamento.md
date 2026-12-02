@@ -32,3 +32,6 @@ Novas emissões usam documentVersion:2. Snapshots existentes com documentVersion
 
 ## Ajuste de cabeçalho V2 — D14
 Por solicitação do responsável, logo opcional à esquerda do conjunto ORÇAMENTO/identificador e Revisão, alinhada à altura das duas linhas; proporção preservada, sem deformação. A linha azul ocupa a largura do cabeçalho sob o conjunto; datas abaixo. Sem logo, título ocupa toda a largura. Não alterar os demais campos da V2. Área nominal quadrada de 63,48 pt derivada da altura tipográfica (27 pt × 1,12 × 2 + 3 pt), com contenção para logos não quadradas. Validar em prévia e impressão.
+
+## Motor de download direto (B09)
+Implementação candidata pdfmake 0.3.15, tabelas com headerRows e linhas quebráveis, rodapé repetido, arquivo pelo identificador. Carlito e Arimo (Fontsource/OFL-1.1) como substitutos métricos de Calibri e Arial; carregar recursos empacotados na mesma origem, não transmitir dados a terceiros. Homologar renderização, fontes, acentos, símbolos, páginas longas, logo e comparação V2 antes de publicar. Referências: https://pdfmake.github.io/docs/document-definition-object/tables/ ; https://fontsource.org/fonts/carlito/about ; https://fontsource.org/fonts/arimo/about .

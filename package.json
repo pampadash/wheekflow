@@ -3,8 +3,26 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "engines": {"node": ">=24"},
-  "scripts": {"dev":"vite","build":"tsc --noEmit && vite build","test":"node --experimental-strip-types --test tests/*.test.ts","typecheck":"tsc --noEmit"},
-  "dependencies": {"react":"^19.0.0","react-dom":"^19.0.0"},
-  "devDependencies": {"@types/react":"^19.0.0","@types/react-dom":"^19.0.0","typescript":"~5.9.3","vite":"^7.0.0"}
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "pdfmake": "0.3.15",
+    "@fontsource/carlito": "^5.3.0",
+    "@fontsource/arimo": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.0.0"
+  }
 }

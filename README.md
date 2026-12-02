@@ -15,3 +15,6 @@ Node.js 24 e npm. Execute `npm ci`, `npm test`, `npm run build` e `npm run dev`.
 - [CRONOSSOM v1.0.0](https://github.com/pampadash/gerador-cronogramas-sonoplastia/tree/v1.0.0), commit 699740cc67e02095a9a09cb28f675da478d35f32.
 - [Contrato do PDF](docs/modelo-orcamento.md)
 - [Continuidade](CONTEXTO-IA.md)
+
+## PDF direto (em validação)
+A branch inclui pdfmake e fontes Fontsource. Como o lockfile ainda não foi atualizado, execute `npm install` antes dos testes; após validar, versione o lockfile. Download direto e fallback de impressão disponíveis no histórico; validar PDF real antes de uso. Carlito e Arimo são substitutos métricos, não fontes proprietárias originais.
