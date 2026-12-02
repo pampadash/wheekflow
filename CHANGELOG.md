@@ -15,3 +15,5 @@
 
 - Cabeçalho V2 com marca à esquerda do bloco de título/revisão e omissão do espaço quando ausente.
 - Transições e entrada discreta das páginas, respeitando movimento reduzido e impressão estática.
+
+- Importação/restauração local de backups com validação estrutural, conferência dos totais de snapshots, imagens restritas e confirmação explícita.
