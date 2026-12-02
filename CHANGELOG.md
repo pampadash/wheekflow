@@ -23,3 +23,5 @@
 - Validação local de CPF/CNPJ, CEP, e-mail, telefone e números; formatação compartilhada da saída documental, compatibilidade com dados legados.
 
 - Expande e-mail PF e valida DDD por lista local oficial; número de endereço aceita dígitos, sufixo de letra e S/N.
+
+- Proteção contra sobrescrita entre abas com revisão transacional do IndexedDB, migração V1 e recuperação por backup/recarga.

@@ -5,7 +5,7 @@
 Ferramenta de precificação e orçamentos profissionais para design gráfico, web design e serviços correlatos. Local-first, sem backend e sem PWA.
 
 ## Estado
-Desenvolvimento 0.1.0, não lançado. Branch funcional com editor, cálculo, perfil profissional, IndexedDB, histórico, modelos e prévia A4 para impressão/salvar PDF pelo navegador. Primeira entrega funcional aprovada localmente em 80e76a3 (13/13 testes, build em 5,30 s). Modelo documental V2 adotado, revisão de layout pendente. PDF direto, homologação da restauração de backup, guia completo, documentos legais e CI permanecem pendentes. Não utilizar dados reais nesta etapa.
+Desenvolvimento 0.1.0, não lançado. Branch funcional com editor, cálculo, perfil profissional, IndexedDB, histórico, modelos e prévia A4 para impressão/salvar PDF pelo navegador. Primeira entrega funcional aprovada localmente em 80e76a3 (13/13 testes, build em 5,30 s). Modelo documental V2 adotado, revisão de layout pendente. PDF direto e backup implementados; homologação de PDF multipágina, guia completo, documentos legais e CI permanecem pendentes. Não utilizar dados reais nesta etapa.
 
 ## Desenvolvimento
 Node.js 24 e npm. Execute `npm ci`, `npm test`, `npm run build` e `npm run dev`. Lockfile versionado. Validação local reportada pelo responsável: Node 24.18.0, 8/8 testes, TypeScript e build Vite 7.3.8 aprovados; 0 vulnerabilidades reportadas na instalação. Instalação limpa com `npm ci`, testes e build aprovados em validação local reportada; protótipo aceito pelo responsável. CI e merge ainda pendentes. Consulte CONTEXTO-IA.md para evidências e limitações.
@@ -17,7 +17,10 @@ Node.js 24 e npm. Execute `npm ci`, `npm test`, `npm run build` e `npm run dev`.
 - [Continuidade](CONTEXTO-IA.md)
 
 ## PDF direto (em validação)
-A branch inclui pdfmake e fontes Fontsource. Como o lockfile ainda não foi atualizado, execute `npm install` antes dos testes; após validar, versione o lockfile. Download direto e fallback de impressão disponíveis no histórico; validar PDF real antes de uso. Carlito e Arimo são substitutos métricos, não fontes proprietárias originais.
+A branch inclui pdfmake e fontes Fontsource. O lockfile já foi versionado; utilize `npm ci` para instalações limpas. Download direto e fallback de impressão disponíveis no histórico; validar PDF real antes de uso. Carlito e Arimo são substitutos métricos, não fontes proprietárias originais.
 
 ## Validação de campos
 Documentos brasileiros e contatos opcionais são validados localmente quando preenchidos, na nova emissão. O sistema não consulta cadastros nem confirma titularidade ou existência. O lockfile do motor PDF foi registrado em f4f9fc7; npm install não é necessário se as dependências já estiverem atualizadas.
+
+## Concorrência local
+O IndexedDB v2 impede sobrescrita por uma aba desatualizada. Em conflito, exporte o estado não salvo e recarregue os dados persistidos; não há mesclagem automática. Feche versões antigas antes de atualizar. Com Vite dev, o teste isolado está em `/tests/browser/storage.html`; utiliza banco aleatório exclusivo, excluído ao final. Não é incluído no build de produção.

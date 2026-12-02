@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><title>Teste local de armazenamento WHEEKFLOW</title><body>
+<h1>Teste de concorrência — banco isolado</h1>
+<p>Este teste usa um banco próprio, sem ler ou apagar os orçamentos da aplicação.</p>
+<pre id="result">Executando…</pre>
+<script type="module">
+import {runStorageChecks} from './storage-checks.ts';
+const output=document.querySelector('#result');
+try{output.textContent=await runStorageChecks();document.body.dataset.result='pass'}catch(e){output.textContent=String(e);document.body.dataset.result='fail'}
+</script></body></html>
