@@ -9,3 +9,6 @@
 - IndexedDB, snapshots, histórico, revisão, duplicação, modelos e exportação de backup JSON.
 - Prévia A4 e impressão pelo navegador, ainda não homologada; PDF direto pendente.
 - Cinco testes adicionais de domínio (13/13 locais aprovados).
+
+- Modelo documental V2, sem coluna de unidade nas novas emissões, preservando snapshots V1.
+- Memória de cálculo por unidade no editor e compatibilidade de versões documentais.

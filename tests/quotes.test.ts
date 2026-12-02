@@ -5,3 +5,5 @@ test('snapshot independente de alterações posteriores',()=>{const q=draft(),r=
 test('revisão monotônica e nome de arquivo',()=>{const r=issue(draft());const q=revise(r,[r]);assert.equal(q.revision,2);assert.equal(filename(q),'ORC-2026-0001-R02.pdf');assert.equal(nextNumber([r],2026),'ORC-2026-0002')})
 test('endereços opcionais sem separadores órfãos',()=>{const p=emptyProfile().party;p.city='Belém';p.street='Rua fictícia';assert.equal(address(p),'Rua fictícia');assert.equal(location(p),'Belém')})
 test('emissão rejeita identificação incompleta',()=>{const q=draft();q.client.name='';assert.throws(()=>issue(q))})
+
+test('emissão V2 sem unidade preserva legado sem mutar dados',()=>{const q=draft();assert.equal(q.items[0].unit,undefined);const old=issue(q);old.documentVersion=1;old.quote.items[0].unit='hora';const next=issue(revise(old,[old]));assert.equal(next.documentVersion,2);assert.equal(old.documentVersion,1);assert.equal(old.quote.items[0].unit,'hora');assert.equal(next.totals.total,old.totals.total)})

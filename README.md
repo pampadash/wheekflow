@@ -5,7 +5,7 @@
 Ferramenta de precificação e orçamentos profissionais para design gráfico, web design e serviços correlatos. Local-first, sem backend e sem PWA.
 
 ## Estado
-Desenvolvimento 0.1.0, não lançado. Branch funcional com editor, cálculo, perfil profissional, IndexedDB, histórico, modelos e prévia A4 para impressão/salvar PDF pelo navegador. PDF direto, importação de backup, guia completo, documentos legais, build e homologação da nova interface ainda pendentes. Não utilizar dados reais nesta etapa.
+Desenvolvimento 0.1.0, não lançado. Branch funcional com editor, cálculo, perfil profissional, IndexedDB, histórico, modelos e prévia A4 para impressão/salvar PDF pelo navegador. Primeira entrega funcional aprovada localmente em 80e76a3 (13/13 testes, build em 5,30 s). Modelo documental V2 adotado, revisão de layout pendente. PDF direto, importação de backup, guia completo, documentos legais e CI permanecem pendentes. Não utilizar dados reais nesta etapa.
 
 ## Desenvolvimento
 Node.js 24 e npm. Execute `npm ci`, `npm test`, `npm run build` e `npm run dev`. Lockfile versionado. Validação local reportada pelo responsável: Node 24.18.0, 8/8 testes, TypeScript e build Vite 7.3.8 aprovados; 0 vulnerabilidades reportadas na instalação. Instalação limpa com `npm ci`, testes e build aprovados em validação local reportada; protótipo aceito pelo responsável. CI e merge ainda pendentes. Consulte CONTEXTO-IA.md para evidências e limitações.
