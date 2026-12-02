@@ -30,3 +30,6 @@ O IndexedDB v3 impede sobrescrita por uma aba desatualizada. Em conflito, export
 
 ## Documentos legais e homologação
 Minutas estáticas em `/termos/`, `/privacidade/` e `/cookies/` (não vigentes). Revisar identificação, contato, hospedagem e LGPD antes do deploy. Roteiro: [docs/homologacao.md](docs/homologacao.md).
+
+## CI
+Workflow `.github/workflows/wheekflow-ci.yml`. O job fica bloqueado até `WHEEKFLOW_CI_ENABLED=true` nas variáveis do repositório. Antes de ativar, verificar saldo incluído e orçamento que bloqueie gastos adicionais. Uma execução ignorada não valida o código. Exigir job efetivamente aprovado no SHA do PR antes de merge estável.

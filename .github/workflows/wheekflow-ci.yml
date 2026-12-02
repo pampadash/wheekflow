@@ -1,0 +1,41 @@
+name: WHEEKFLOW CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wheekflow-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Testes e build
+    # Repositório privado: ativar apenas após conferir franquia e orçamento.
+    if: vars.WHEEKFLOW_CI_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Instalar dependências fixadas
+        run: npm ci --ignore-scripts
+      - name: Executar testes
+        run: npm test
+      - name: TypeScript e build
+        run: npm run build
+      - name: Auditar dependências
+        run: npm audit --audit-level=high
