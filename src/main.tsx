@@ -33,7 +33,7 @@ function PartyFields({party,onChange}:{party:Party;onChange:(p:Party)=>void}){
  <Field className={party.kind==='PF'?'party-field-full':undefined} label="E-mail (opcional)" value={party.email} type="text" inputMode="email" error={errors.email} onChange={v=>set('email',v)}/>
  <fieldset className="phone-fields"><legend>Celular / WhatsApp brasileiro (opcional)</legend><div className="phone-grid"><Field label="DDD" value={phone.ddd} inputMode="numeric" normalize={v=>digitsEdit(v,2)} error={errors.ddd} onChange={v=>mobile(v,phone.number)}/><Field label="8 algarismos finais" value={phone.number} inputMode="numeric" normalize={v=>digitsEdit(v,8,'-')} error={errors.phoneNumber} onChange={v=>mobile(phone.ddd,v)}/></div>{phone.legacy&&<div className="legacy-phone"><p className="field-error">{errors.phone} Dado anterior: {phone.legacy}</p><button type="button" onClick={()=>mobile('','')}>Remover telefone anterior</button></div>}</fieldset>
  <Field label="CEP (opcional)" value={cep??party.cep} inputMode="numeric" normalize={v=>digitsEdit(v,8,'-')} error={errors.cep} onChange={v=>set('cep',v)}/>
- {fields.map(([k,l])=><Field key={k} label={l} value={party[k]??''} inputMode={k==='number'?'numeric':undefined} normalize={k==='number'?addressNumberEdit:undefined} error={k==='number'?errors.number:undefined} onChange={v=>set(k,v)}/>)}
+ {fields.map(([k,l])=><Field key={k} label={l} value={party[k]??''} inputMode={k==='number'?'text':undefined} normalize={k==='number'?addressNumberEdit:undefined} error={k==='number'?errors.number:undefined} onChange={v=>set(k,v)}/>)}
  <small className="locality-hint">Informe onde a pessoa está atualmente. A localidade não é deduzida do CPF, CEP ou telefone.</small>
  </div>
 }

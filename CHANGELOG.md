@@ -22,4 +22,4 @@
 
 - Validação local de CPF/CNPJ, CEP, e-mail, telefone e números; formatação compartilhada da saída documental, compatibilidade com dados legados.
 
-- Restringe número de endereço a algarismos, expande e-mail PF e valida DDD por lista local oficial.
+- Expande e-mail PF e valida DDD por lista local oficial; número de endereço aceita dígitos, sufixo de letra e S/N.

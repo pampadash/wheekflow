@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import type {Party} from '../src/quotes/model.ts'
-import {addressNumberEdit,dddValid,partyErrors,normalizedParty,formatPhone} from '../src/quotes/validation.ts'
+import {addressNumberEdit,addressNumberValid,dddValid,partyErrors,normalizedParty,formatPhone} from '../src/quotes/validation.ts'
 
 const party=():Party=>({kind:'PF',name:'Pessoa fictícia',tradeName:'',representative:'',document:'',email:'',phone:'',phoneDDD:'',phoneNumber:'',street:'',number:'',complement:'',district:'',cep:'',city:'',state:'',country:''})
 test('DDD: todos os 67 códigos oficiais e rejeição dos demais códigos de dois dígitos',()=>{
@@ -10,12 +10,14 @@ test('DDD: todos os 67 códigos oficiais e rejeição dos demais códigos de doi
  for(let i=0;i<100;i++){const code=String(i).padStart(2,'0');assert.equal(dddValid(code),expected.has(code),code)}
  for(const code of ['','9','091','9a','91 ',' 91','91\n'])assert.equal(dddValid(code),false)
 })
-test('número de endereço aceita vazio e dígitos, rejeita letras e separadores',()=>{
- for(const s of ['','0','12','0012','1234567890'])assert.equal(addressNumberEdit(s),s)
- for(const s of ['abcde','12A','S/N','1.2','1,2','1-2','12 ',' 12','12\n','-1','+1'])assert.equal(addressNumberEdit(s),null)
+test('número do endereço aceita dígitos, sufixo e S/N; rejeita texto arbitrário',()=>{
+ for(const s of ['','0','12','0012','1234567890','12A','S/N']){assert.equal(addressNumberEdit(s),s);assert.ok(addressNumberValid(s))}
+ assert.equal(addressNumberEdit('12a'),'12A');assert.equal(addressNumberEdit('s/n'),'S/N')
+ for(const s of ['S','S/']){assert.equal(addressNumberEdit(s),s);assert.ok(!addressNumberValid(s))}
+ for(const s of ['abcde','A12','12AB','1.2','1,2','1-2','12 ',' 12','12\n','-1','+1','S/X']){assert.equal(addressNumberEdit(s),null);assert.ok(!addressNumberValid(s))}
 })
 test('validação de emissão para PF e PJ preserva campos opcionais',()=>{
- for(const kind of ['PF','PJ'] as const){const p={...party(),kind};assert.deepEqual(partyErrors(p),{});assert.ok(partyErrors({...p,number:'12A'}).number);assert.throws(()=>normalizedParty({...p,number:'12A'},'Parte'));assert.equal(normalizedParty({...p,number:'0012'},'Parte').number,'0012');assert.ok(partyErrors({...p,phoneDDD:'23',phoneNumber:'12345678'}).ddd);assert.ok(partyErrors({...p,phoneDDD:'9',phoneNumber:'12345678'}).ddd);assert.ok(partyErrors({...p,phoneDDD:'91'}).phoneNumber);assert.throws(()=>normalizedParty({...p,phoneDDD:'00',phoneNumber:'12345678'},'Parte'));assert.equal(formatPhone(normalizedParty({...p,phoneDDD:'91',phoneNumber:'12345678'},'Parte')),'+55 (91) 9 1234-5678')}
+ for(const kind of ['PF','PJ'] as const){const p={...party(),kind};assert.deepEqual(partyErrors(p),{});assert.deepEqual(partyErrors({...p,number:'12A'}),{});assert.equal(normalizedParty({...p,number:'s/n'},'Parte').number,'S/N');assert.equal(normalizedParty({...p,number:'12a'},'Parte').number,'12A');assert.throws(()=>normalizedParty({...p,number:'S/'},'Parte'));assert.throws(()=>normalizedParty({...p,number:'abcde'},'Parte'));assert.equal(normalizedParty({...p,number:'0012'},'Parte').number,'0012');assert.ok(partyErrors({...p,phoneDDD:'23',phoneNumber:'12345678'}).ddd);assert.ok(partyErrors({...p,phoneDDD:'9',phoneNumber:'12345678'}).ddd);assert.ok(partyErrors({...p,phoneDDD:'91'}).phoneNumber);assert.throws(()=>normalizedParty({...p,phoneDDD:'00',phoneNumber:'12345678'},'Parte'));assert.equal(formatPhone(normalizedParty({...p,phoneDDD:'91',phoneNumber:'12345678'},'Parte')),'+55 (91) 9 1234-5678')}
 })
 test('DDD não é inferido da localidade e a formatação histórica não é modificada',()=>{
  const p={...party(),city:'Cidade fictícia',state:'SP',country:'Brasil',phoneDDD:'91',phoneNumber:'12345678'}

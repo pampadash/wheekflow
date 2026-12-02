@@ -40,4 +40,7 @@ Implementação candidata pdfmake 0.3.15, tabelas com headerRows e linhas quebr�
 CPF xxx.xxx.xxx-xx, CNPJ xx.xxx.xxx/xxxx-xx (aceita alfanumérico na base), CEP xxxxx-xxx e celular brasileiro +55 (xx) 9 xxxx-xxxx. Campos opcionais; DDD e últimos 8 algarismos separados, sem prefixos no editor. Nome profissional/fantasia opcional. Localidade atual manual e independente dos demais campos. Sem consulta cadastral. Registros legados permanecem legíveis; novas emissões e revisões validam os campos.
 
 ## D16 — Correção de campos
-Número de endereço opcional, exclusivamente algarismos (substitui a regra anterior de aceitar letras/S/N); e-mail PF ocupa duas colunas no editor, PJ mantém uma. DDD deve constar na lista de 67 códigos brasileiros em uso; validação local, sem inferir localidade. Dados históricos não são alterados; novas emissões/revisões exigem correção de preenchimento inválido.
+Número de endereço opcional, conforme D17: dígitos, dígitos com uma letra final ou S/N; e-mail PF ocupa duas colunas no editor, PJ mantém uma. DDD deve constar na lista de 67 códigos brasileiros em uso; validação local, sem inferir localidade. Dados históricos não são alterados; novas emissões/revisões exigem correção de preenchimento inválido.
+
+## D17 — Correção do número de endereço
+Usuário explicitamente solicita aceitar S/N e 12A. Permitir vazio, números inteiros como 0012, sufixo de uma letra ASCII (12A) e S/N. Normalizar letras para maiúsculas; permitir S e S/ durante digitação, não na emissão. Rejeitar texto arbitrário. Teclado de texto no campo; preservar histórico e backup. Demais validações D16 inalteradas.
