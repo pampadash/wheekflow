@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {emptyProfile,newQuote,blankItem,totals,issue,revise,nextNumber,filename,address,location} from '../src/quotes/model.ts'
+import test from 'node:test';import assert from 'node:assert/strict';import {emptyProfile,newQuote,blankItem,totals,issue,revise,nextNumber,filename,address,location,presets,presetItem,copyTemplateItem} from '../src/quotes/model.ts'
 const draft=()=>{const p=emptyProfile(),q=newQuote(p);q.number='ORC-2026-0001';q.provider.name='Prestador fictício';q.client.name='Cliente fictício';q.items=[{...blankItem(p),name:'Arte',quantity:'5',manualPrice:'80'}];return q}
 test('itens e ajustes repetíveis reconciliam o total',()=>{const q=draft();q.increases=[{id:'a',description:'Ajuste',kind:'percent',value:'10'}];q.fees=[{id:'b',description:'Taxa',kind:'fixed',value:'20'}];q.discounts=[{id:'c',description:'Desconto',kind:'percent',value:'5'}];assert.equal(totals(q).total,44000n);q.fees=[];assert.equal(totals(q).total,42000n)})
 test('snapshot independente de alterações posteriores',()=>{const q=draft(),r=issue(q);q.items[0].manualPrice='100';q.provider.name='Outro';assert.equal(r.totals.total,'40000');assert.equal(r.quote.provider.name,'Prestador fictício')})
@@ -7,3 +7,6 @@ test('endereços opcionais sem separadores órfãos',()=>{const p=emptyProfile()
 test('emissão rejeita identificação incompleta',()=>{const q=draft();q.client.name='';assert.throws(()=>issue(q))})
 
 test('emissão V2 sem unidade preserva legado sem mutar dados',()=>{const q=draft();assert.equal(q.items[0].unit,undefined);const old=issue(q);old.documentVersion=1;old.quote.items[0].unit='hora';const next=issue(revise(old,[old]));assert.equal(next.documentVersion,2);assert.equal(old.documentVersion,1);assert.equal(old.quote.items[0].unit,'hora');assert.equal(next.totals.total,old.totals.total)})
+
+test('presets sugerem escopo, sem preços arbitrários, com IDs independentes',()=>{const p=emptyProfile();p.monthlyTarget='3000';for(const name of presets){const a=presetItem(name,p),b=presetItem(name,p);assert.equal(a.name,name);assert.ok(a.description.length>0);assert.equal(a.manualPrice,'');assert.equal(a.pricing.monthlyTarget,'3000');assert.notEqual(a.id,b.id)}})
+test('cópia de modelo não altera parâmetros do original',()=>{const p=emptyProfile(),a=presetItem(presets[0],p),b=copyTemplateItem(a);b.pricing.scores[0]=3;assert.equal(a.pricing.scores[0],1);assert.notEqual(a.id,b.id)})

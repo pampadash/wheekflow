@@ -25,3 +25,5 @@
 - Expande e-mail PF e valida DDD por lista local oficial; número de endereço aceita dígitos, sufixo de letra e S/N.
 
 - Proteção contra sobrescrita entre abas com revisão transacional do IndexedDB, migração V1 e recuperação por backup/recarga.
+
+- Modelos editáveis e duplicáveis, descrições de escopo predefinidas sem preços arbitrários e guia unificado ampliado.

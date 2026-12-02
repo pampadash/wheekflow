@@ -27,3 +27,18 @@ export const join=(xs:string[],separator=' · ')=>xs.map(x=>x.trim()).filter(Boo
 export function address(p:Party){return join([p.street,p.number,p.complement,p.district],', ')}
 export function location(p:Party){return join([formatCep(p.cep),join([p.city,p.state],'/'),p.country],' — ')}
 export const presets=['Design para redes sociais','Logotipo','Identidade visual','Material gráfico','Landing page','Site institucional','UI/UX Design','Apresentação digital']
+
+const presetDescriptions:Record<string,string>={
+ 'Design para redes sociais':'Criação de peça visual para redes sociais. Definir dimensões, formatos, conteúdo fornecido, quantidade de versões e revisões.',
+ 'Logotipo':'Desenvolvimento de símbolo e/ou assinatura visual. Definir versões, arquivos de entrega, aplicações e revisões.',
+ 'Identidade visual':'Desenvolvimento de sistema de identidade visual. Definir elementos, aplicações, manual e arquivos incluídos.',
+ 'Material gráfico':'Criação de material gráfico. Definir dimensões, conteúdo, especificações de impressão e arquivos finais.',
+ 'Landing page':'Design e/ou desenvolvimento de página de conversão. Definir seções, responsividade, integrações e entrega.',
+ 'Site institucional':'Design e/ou desenvolvimento de site institucional. Definir páginas, conteúdo, recursos, responsividade e escopo de publicação.',
+ 'UI/UX Design':'Design de interface e experiência. Definir telas, fluxos, protótipo, pesquisa e entregáveis.',
+ 'Apresentação digital':'Design de apresentação. Definir quantidade de slides, conteúdo fornecido, formatos e revisões.'
+}
+export function presetItem(name:string,profile:Profile):Item{
+ return {...blankItem(profile),name,description:Object.hasOwn(presetDescriptions,name)?presetDescriptions[name]:''}
+}
+export function copyTemplateItem(item:Item):Item{return {...structuredClone(item),id:uid()}}
