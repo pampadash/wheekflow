@@ -18,3 +18,6 @@ Node.js 24 e npm. Execute `npm ci`, `npm test`, `npm run build` e `npm run dev`.
 
 ## PDF direto (em validação)
 A branch inclui pdfmake e fontes Fontsource. Como o lockfile ainda não foi atualizado, execute `npm install` antes dos testes; após validar, versione o lockfile. Download direto e fallback de impressão disponíveis no histórico; validar PDF real antes de uso. Carlito e Arimo são substitutos métricos, não fontes proprietárias originais.
+
+## Validação de campos
+Documentos brasileiros e contatos opcionais são validados localmente quando preenchidos, na nova emissão. O sistema não consulta cadastros nem confirma titularidade ou existência. O lockfile do motor PDF foi registrado em f4f9fc7; npm install não é necessário se as dependências já estiverem atualizadas.

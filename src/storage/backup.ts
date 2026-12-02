@@ -20,7 +20,7 @@ function logo(x:unknown):string{
  if(m[1]==='png'?header.join(',')!=='137,80,78,71,13,10,26,10':!(header[0]===255&&header[1]===216&&header[2]===255))return invalid()
  return x
 }
-function party(x:unknown):Party{const p=obj(x);return {kind:choice(p.kind,['PF','PJ']),name:str(p.name),tradeName:str(p.tradeName),representative:str(p.representative),document:str(p.document),email:str(p.email),phone:str(p.phone),street:str(p.street),number:str(p.number),complement:str(p.complement),district:str(p.district),cep:str(p.cep),city:str(p.city),state:str(p.state),country:str(p.country)}}
+function party(x:unknown):Party{const p=obj(x);return {kind:choice(p.kind,['PF','PJ']),name:str(p.name),tradeName:str(p.tradeName),representative:str(p.representative),document:str(p.document),email:str(p.email),phone:str(p.phone),...(p.phoneDDD===undefined?{}:{phoneDDD:str(p.phoneDDD)}),...(p.phoneNumber===undefined?{}:{phoneNumber:str(p.phoneNumber)}),street:str(p.street),number:str(p.number),complement:str(p.complement),district:str(p.district),cep:str(p.cep),city:str(p.city),state:str(p.state),country:str(p.country)}}
 function profile(x:unknown):Profile{const p=obj(x);return {party:party(p.party),logo:logo(p.logo),monthlyTarget:str(p.monthlyTarget),billableHours:str(p.billableHours)}}
 function extra(x:unknown):Extra{const e=obj(x);return {kind:choice(e.kind,['fixed','percent']),value:str(e.value),...(e.quantity===undefined?{}:{quantity:str(e.quantity)})}}
 function adjustment(x:unknown):Adjustment{const a=obj(x);return {...extra(a),id:str(a.id),description:str(a.description)}}

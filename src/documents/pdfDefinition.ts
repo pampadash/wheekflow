@@ -1,4 +1,5 @@
 import {address,location,join,filename,type Party,type Issued} from '../quotes/model.ts'
+import {formatDocument,formatPhone} from '../quotes/validation.ts'
 import {formatBRL} from '../pricing/engine.ts'
 
 type Align='left'|'center'|'right'
@@ -13,7 +14,7 @@ const section=(text:string):Cell=>({text,font:'Carlito',fontSize:12,bold:true,ma
 const layout={hLineWidth:()=>0,vLineWidth:()=>0,paddingLeft:()=>5.25,paddingRight:()=>5.25,paddingTop:()=>4,paddingBottom:()=>4}
 const table=(widths:Table['table']['widths'],body:Cell[][],headerRows=0,margin?:number[]):Table=>({table:{widths,body,headerRows,...(headerRows?{keepWithHeaderRows:1}:{}),dontBreakRows:false},layout,...(margin?{margin}:{})})
 const colored=(text:string,fillColor:string,alignment:Align='left',bold=false):Cell=>({text,fillColor,alignment,bold})
-function party(p:Party):Cell{const stack:Cell[]=[{text:p.name,bold:true}];const identity=join([p.tradeName,p.representative]);if(identity)stack.push({text:identity,italics:true});if(p.document)stack.push({text:[{text:p.kind==='PF'?'CPF: ':'CNPJ: ',bold:true},{text:p.document}]});for(const text of [join([p.email,p.phone],' | '),address(p),location(p)])if(text)stack.push({text});return {stack,fillColor:'#F6F7F7'}}
+function party(p:Party):Cell{const stack:Cell[]=[{text:p.name,bold:true}];const identity=join([p.tradeName,p.representative]);if(identity)stack.push({text:identity,italics:true});if(p.document)stack.push({text:[{text:p.kind==='PF'?'CPF: ':'CNPJ: ',bold:true},{text:formatDocument(p)}]});for(const text of [join([p.email,formatPhone(p)],' | '),address(p),location(p)])if(text)stack.push({text});return {stack,fillColor:'#F6F7F7'}}
 const terms='Este orçamento apresenta as condições comerciais propostas para o escopo descrito. Alterações de escopo, prazo ou condições poderão exigir novo orçamento, mediante acordo entre as partes.'
 
 export function buildQuotePdf(record:Issued):QuotePdfDefinition{
@@ -38,5 +39,5 @@ export function buildQuotePdf(record:Issued):QuotePdfDefinition{
  const conditions=[['Pagamento',join([q.payment,...(q.paymentParts??[])],'\n')],['Prazo e entrega',q.deadline],['Entregáveis e revisões',join(q.deliverables,'; ')],['Observações',q.observations]].filter(([,value])=>value.trim())
  if(conditions.length){content.push(section('Condições comerciais e execução'));for(const [label,value] of conditions)content.push({text:[{text:label+': ',bold:true},{text:value}],margin:[0,0,0,4]})}
  content.push({text:terms,italics:v2,margin:[0,24,0,0]})
- return {pageSize:'A4',pageMargins:[51,46.75,51,46.75],defaultStyle:{font:'Arimo',fontSize:9,color:v2?'#000000':'#25282A',lineHeight:1.12},info:{title:filename(q).replace(/\.pdf$/,''),creator:'WHEEKFLOW'},content,footer:()=>({text:join([q.provider.tradeName||q.provider.name,q.provider.phone||q.provider.email],' • ')+' | Orçamento '+q.number,alignment:'center',fontSize:8.25,margin:[51,5,51,0]})}
+ return {pageSize:'A4',pageMargins:[51,46.75,51,46.75],defaultStyle:{font:'Arimo',fontSize:9,color:v2?'#000000':'#25282A',lineHeight:1.12},info:{title:filename(q).replace(/\.pdf$/,''),creator:'WHEEKFLOW'},content,footer:()=>({text:join([q.provider.tradeName||q.provider.name,formatPhone(q.provider)||q.provider.email],' • ')+' | Orçamento '+q.number,alignment:'center',fontSize:8.25,margin:[51,5,51,0]})}
 }

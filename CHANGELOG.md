@@ -19,3 +19,5 @@
 - Importação/restauração local de backups com validação estrutural, conferência dos totais de snapshots, imagens restritas e confirmação explícita.
 
 - Motor de PDF direto candidato, definição A4 multipágina e fontes abertas carregadas localmente; quatro testes estruturais.
+
+- Validação local de CPF/CNPJ, CEP, e-mail, telefone e números; formatação compartilhada da saída documental, compatibilidade com dados legados.

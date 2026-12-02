@@ -35,3 +35,6 @@ Por solicitação do responsável, logo opcional à esquerda do conjunto ORÇAME
 
 ## Motor de download direto (B09)
 Implementação candidata pdfmake 0.3.15, tabelas com headerRows e linhas quebráveis, rodapé repetido, arquivo pelo identificador. Carlito e Arimo (Fontsource/OFL-1.1) como substitutos métricos de Calibri e Arial; carregar recursos empacotados na mesma origem, não transmitir dados a terceiros. Homologar renderização, fontes, acentos, símbolos, páginas longas, logo e comparação V2 antes de publicar. Referências: https://pdfmake.github.io/docs/document-definition-object/tables/ ; https://fontsource.org/fonts/carlito/about ; https://fontsource.org/fonts/arimo/about .
+
+## D15 — Formatação de dados pessoais
+CPF xxx.xxx.xxx-xx, CNPJ xx.xxx.xxx/xxxx-xx (aceita alfanumérico na base), CEP xxxxx-xxx e celular brasileiro +55 (xx) 9 xxxx-xxxx. Campos opcionais; DDD e últimos 8 algarismos separados, sem prefixos no editor. Nome profissional/fantasia opcional. Localidade atual manual e independente dos demais campos. Sem consulta cadastral. Registros legados permanecem legíveis; novas emissões e revisões validam os campos.
