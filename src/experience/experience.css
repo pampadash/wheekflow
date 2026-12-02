@@ -12,3 +12,8 @@
 @media(max-width:600px),(max-height:600px){.wf-story{height:auto}.wf-stage{position:relative;height:auto;min-height:100svh;padding-bottom:70px}.wf-scene{min-height:0}.wf-hud{font-size:9px}.wf-hud span:last-child{display:none}.wf-mark{transform:none}.wf-stage .wf-orbit,.wf-grid{transform:none}}
 @media(prefers-reduced-motion:reduce){.wf-story{height:auto}.wf-stage{position:relative;height:auto;min-height:calc(100svh - 10px)}.wf-mark,.wf-grid,.wf-orbit{transform:none!important}.wf-scene,.wf-nav-indicator{animation:none!important;transition:none!important}.wf-hud>div{display:none}}
 @media print{.wf-nav,.wf-skip,.wf-home,.wf-page-heading{display:none!important}.wf-inner-main{padding:0!important}.wf-inner-main .page-content{margin:0!important;animation:none!important}}
+
+@media(max-width:600px),(max-height:600px){.wf-hud{display:none}.wf-stage{min-height:max(480px,100svh)}}
+@media(forced-colors:active){.wf-nav-links button[aria-current=page]{outline:1px solid currentColor;outline-offset:-2px}.wf-nav-indicator{display:none}.wf-grid,.wf-orbit{display:none}}
+@media screen and (max-width:760px){.wf-inner-main .split-workspace{height:auto}}
+.wf-nav-links button:focus-visible{outline-offset:-3px}.wf-home-main:focus-visible{outline:none}
