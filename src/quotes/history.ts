@@ -11,6 +11,7 @@ export function verifyCapacity(s:Workspace):void{
 }
 export function requireNewSlot(s:Workspace){if(groupCount(s)>=MAX_QUOTES)throw new Error('Limite de 10 orçamentos ativos. Mova um orçamento para a lixeira antes de criar outro.')}
 export function requireVersionSlot(s:Workspace,number:string){
+ if(groupCount(s)>MAX_QUOTES)throw new Error('O histórico legado ultrapassa 10 orçamentos ativos. Mova orçamentos para a lixeira até retornar ao limite.')
  if(groupVersions(s,number).length>=MAX_VERSIONS)throw new Error('Limite de 10 versões ativas neste orçamento. Mova uma versão para a lixeira antes de criar outra.')
 }
 export function revisionDraft(s:Workspace,id:string):Quote{
@@ -53,6 +54,7 @@ export function restoreTrash(s:Workspace,id:string,whole:boolean):Workspace{
  const number=target.record.quote.number
  const entries=(s.trash??[]).filter(t=>whole?t.whole&&t.record.quote.number===number:t.record.id===id)
  if(!entries.length)throw new Error('Nenhuma versão selecionada.')
+ if(groupCount(s)>MAX_QUOTES)throw new Error('O histórico legado ultrapassa o limite ativo. Reduza o número de orçamentos antes de restaurar.')
  if(!groupVersions(s,number).length)requireNewSlot(s)
  if(groupVersions(s,number).length+entries.length>MAX_VERSIONS)throw new Error('A restauração ultrapassaria o limite de 10 versões ativas.')
  const ids=new Set(entries.map(t=>t.record.id))

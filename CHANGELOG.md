@@ -32,3 +32,5 @@
 - Histórico agrupado, limites de 10/10 ativos, lixeira, revisões vinculadas e backup compatível; IndexedDB v3.
 
 - Minutas legais estáticas, navegação institucional e tema compartilhado; checklist de homologação.
+
+- Reforço de capacidade em históricos legados e correção de colagem de e-mail completo.
