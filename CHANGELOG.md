@@ -30,3 +30,5 @@
 
 - Seletores pesquisáveis de contato, avisos de campo, modais, prévia comercial e painéis com rolagem independente.
 - Histórico agrupado, limites de 10/10 ativos, lixeira, revisões vinculadas e backup compatível; IndexedDB v3.
+
+- Minutas legais estáticas, navegação institucional e tema compartilhado; checklist de homologação.

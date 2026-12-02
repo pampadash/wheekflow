@@ -61,3 +61,5 @@ button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid 
 @media print{.floating-dialog,.history-group>summary,.history-group>.actions,.history-group{display:none!important}.split-workspace,.editor-scroll,.summary-panel{height:auto!important;max-height:none!important;overflow:visible!important}}
 
 .floating-dialog input,.floating-dialog button{min-width:0}.email-field .search-choice{margin-top:3px}.email-field>button{justify-self:start}.split-workspace .summary-panel .commercial-preview h4{margin:12px 0 4px}.split-workspace .summary-panel .commercial-preview p{margin:5px 0}.editor-scroll:focus-visible,.summary-panel:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+
+.app-footer{max-width:1080px;margin:0 auto 24px;padding:16px 20px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.app-footer nav{min-height:0;padding:0;border:0;background:transparent;gap:12px;margin:0}.app-footer a{text-decoration:underline;text-underline-offset:3px}

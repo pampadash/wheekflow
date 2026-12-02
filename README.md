@@ -27,3 +27,6 @@ O IndexedDB v3 impede sobrescrita por uma aba desatualizada. Em conflito, export
 
 ## Histórico e lixeira
 10 orçamentos ativos, até 10 versões ativas por orçamento. Excluir move à lixeira; restaurar verifica vagas; purga é definitiva. Backups incluem a lixeira. Se um backup exceder os limites ativos, a importação será rejeitada sem substituir dados. Feche abas antigas antes de migrar o banco.
+
+## Documentos legais e homologação
+Minutas estáticas em `/termos/`, `/privacidade/` e `/cookies/` (não vigentes). Revisar identificação, contato, hospedagem e LGPD antes do deploy. Roteiro: [docs/homologacao.md](docs/homologacao.md).
