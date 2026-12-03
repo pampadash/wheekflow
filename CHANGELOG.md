@@ -68,3 +68,5 @@
 - B27: confirma Cloudflare Free, desativa observabilidade opcional, documenta fluxos de privacidade e registra CI do candidato 1.0.0.
 
 - B29: adapta preparação estática, cabeçalhos, CI e minutas para statichost.eu, sem deploy.
+
+- B32: corrige domínio gerenciado statichost.page, testa origem candidata e documenta procedimento final de publicação.

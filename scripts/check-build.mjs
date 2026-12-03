@@ -1,10 +1,10 @@
 import {readFile,stat} from 'node:fs/promises'
 import {resolve} from 'node:path'
-import {routes,siteOrigin} from './site-metadata.mjs'
+import {routes,siteOrigin,isReleaseOrigin} from './site-metadata.mjs'
 const origin=siteOrigin(process.env.WHEEKFLOW_SITE_ORIGIN)
 const root=resolve('dist'),release=process.argv.includes('--release')
 const {version}=JSON.parse(await readFile('package.json','utf8'))
-if(release&&origin&&(!new URL(origin).hostname.endsWith('.statichost.eu')))throw Error('Publicação bloqueada: confirme a origem statichost.eu selecionada.')
+if(release&&origin&&!isReleaseOrigin(origin))throw Error('Publicação bloqueada: confirme a origem wheekflow.statichost.page selecionada.')
 if(release&&!origin)throw Error('Publicação bloqueada: defina WHEEKFLOW_SITE_ORIGIN com a origem HTTPS confirmada.')
 async function exists(path){const file=resolve(root,path.replace(/^\//,''));if(!(await stat(file)).isFile())throw Error('Arquivo ausente: '+path)}
 for(const path of routes){

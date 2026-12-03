@@ -23,8 +23,8 @@ jobs:
     timeout-minutes: 10
     env:
       CI: 'true'
-      # Origem confirmada pelo titular; vazia até reservar o endereço no novo provedor.
-      WHEEKFLOW_SITE_ORIGIN: ${{ vars.WHEEKFLOW_SITE_ORIGIN }}
+      # Testa o endereço candidato mostrado no formulário; não efetua deploy.
+      WHEEKFLOW_SITE_ORIGIN: ${{ vars.WHEEKFLOW_SITE_ORIGIN || 'https://wheekflow.statichost.page' }}
     steps:
       - uses: actions/checkout@v6
         with:
