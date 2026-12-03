@@ -10,5 +10,8 @@
   },
   "observability": {
     "enabled": false
+  },
+  "build": {
+    "command": "WHEEKFLOW_SITE_ORIGIN=https://wheekflow.eurobase.dev npm run build && WHEEKFLOW_SITE_ORIGIN=https://wheekflow.eurobase.dev npm run check:release"
   }
 }

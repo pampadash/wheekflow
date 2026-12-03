@@ -22,6 +22,6 @@ export function metadata(html,origin,path,version){
  return updated.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")(\/[^"]+)"/g,'$1'+origin+'$2"').replace('</head>','<link rel="canonical" href="'+canonical+'"><meta property="og:url" content="'+canonical+'"></head>')
 }
 
-// Origem candidata exibida no formulário do provedor; não implica que o site exista.
-export const plannedReleaseOrigin='https://wheekflow.statichost.page'
+// Origem do projeto Eurobase criado; não implica publicação concluída.
+export const plannedReleaseOrigin='https://wheekflow.eurobase.dev'
 export function isReleaseOrigin(origin){return origin===plannedReleaseOrigin}

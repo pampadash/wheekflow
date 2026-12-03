@@ -1,3 +1,9 @@
+# Hospedagem atual — Eurobase Free (B36)
+
+Projeto criado em Gravelines, França; origem https://wheekflow.eurobase.dev. Free €0, limites rígidos, 2 projetos, 20 deploys/dia, 100 min build/mês. Nenhum upgrade. O painel de primeiro deploy identifica pampadash/wheekflow, main, raiz /. Não cadastrar DATABASE_URL, secrets, containers ou funções. O Wrangler configura assets de dist e build.command com origem de produção e gate check:release. Não há main de Worker. Eurobase utiliza Wrangler dry-run e workerd; compatibilidade assets-only deve ser confirmada no primeiro deploy. Node >=24 é requisito do projeto; confirmar logs do build. Cabeçalhos /* e /assets/* são destinados ao output estático. CI não publica. Após revisão jurídica, CI verde no SHA exato e autorização de merge/release/deploy, selecionar Save and deploy no painel. Pushes posteriores à main poderão disparar deploy; não usar branches sem revisão. Homologar HTTPS, quatro rotas, 404, headers, cache, cookies, logs e operação local com dados fictícios. Não declarar ausência de logs do provedor. Exportar backups se migrar dados entre origens. Fontes: https://eurobase.dev/docs/workers ; https://eurobase.dev/docs/guides/static-site ; https://eurobase.dev/docs/guides/migrate-from-cloudflare-pages ; https://eurobase.dev/docs/plans ; https://eurobase.dev/legal/dpa .
+
+## Histórico (provedores anteriores, não executar instruções antigas)
+
 # Hospedagem — statichost.eu (B29)
 
 **Plano atual:** Hobby, gratuito, 1 site, 10 GB de tráfego, 100 minutos de build, HTTPS, CDN europeia. Deploybase permanece com CRONOSSOM. Não há autorização de deploy. Cloudflare não é mais destino ativo; configuração Wrangler permanece apenas como referência histórica de contingência, não executar.

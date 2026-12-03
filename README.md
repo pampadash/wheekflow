@@ -13,7 +13,7 @@
 
 O WHEEKFLOW é uma aplicação web para precificação e elaboração de orçamentos de design gráfico, web design e serviços correlatos. Combina uma experiência editorial responsiva com cálculo exato de valores, histórico de versões e emissão local de PDF.
 
-> **Estado (03/12/2026):** candidato 1.0.0 não lançado. CI B29 aprovada. Hobby confirmado e endereço candidato https://wheekflow.statichost.page exibido no painel; DPA e limite financeiro pendentes. Sem deploy.
+> **Estado (03/12/2026):** candidato 1.0.0 não lançado. Eurobase Free confirmado, projeto criado em Gravelines e primeiro deploy ainda não efetuado. CI B32 aprovada; nova CI necessária.
 
 ## O que você pode fazer
 
@@ -90,7 +90,7 @@ docs/                 Contrato documental e homologação
 
 ## Publicação e versões
 
-O build MPA deve servir as quatro entradas HTML diretamente. Configure `WHEEKFLOW_SITE_ORIGIN` com a origem HTTPS confirmada para gerar canonical, sitemap e metadados absolutos. Sem origem, o build local é válido, mas não está pronto para publicação. Minutas legais não vigentes; revisar identidade, contato, hospedagem, registros técnicos e vigência. As versões oficiais seguem SemVer 2.0.0 com tags anotadas `vMAJOR.MINOR.PATCH` na main, após validação e autorização.
+O build MPA deve servir as quatro entradas HTML diretamente. Configure `WHEEKFLOW_SITE_ORIGIN` com a origem HTTPS confirmada para gerar canonical, sitemap e metadados absolutos. Sem origem, o build local é válido, mas não está pronto para publicação. Documentos legais candidatos revisados, com vigência vinculada à publicação oficial autorizada; revisar antes de integrar. As versões oficiais seguem SemVer 2.0.0 com tags anotadas `vMAJOR.MINOR.PATCH` na main, após validação e autorização.
 
 ## Créditos
 
@@ -106,14 +106,14 @@ O comando `npm run check:release` é um gate técnico adicional: exige a origem 
 [Inventário de licenças](docs/dependencias.md) · [Alternativas gratuitas de hospedagem](docs/hospedagem.md). O build gera `third-party-notices.txt` com avisos dos pacotes instalados. `npm run validate` também testa as respostas HTTP do preview local, sem publicar o site.
 
 ## Licença e contato
-Código próprio sob [licença proprietária](LICENSE); as dependências e fontes mantêm suas licenças. A publicação gratuita está em preparação para Cloudflare Workers Static Assets Free. Contato público: [yanveloso1611@gmail.com](mailto:yanveloso1611@gmail.com) · +55 (91) 9 8074-2854. O repositório permanecerá privado até depois do deploy autorizado e da revisão de exposição pública. A futura visibilidade pública não equivale a código aberto; são respeitadas as permissões de visualização e fork do GitHub. Não há autorização de deploy ou de mudança de visibilidade nesta etapa. Consulte [revisão prévia à abertura do repositório](docs/publicacao-repositorio.md).
+Código próprio sob [licença proprietária](LICENSE); as dependências e fontes mantêm suas licenças. A publicação gratuita está em preparação para Eurobase Free, exclusivamente assets estáticos. Contato público: [yanveloso1611@gmail.com](mailto:yanveloso1611@gmail.com) · +55 (91) 9 8074-2854. O repositório permanecerá privado até depois do deploy autorizado e da revisão de exposição pública. A futura visibilidade pública não equivale a código aberto; são respeitadas as permissões de visualização e fork do GitHub. Não há autorização de deploy ou de mudança de visibilidade nesta etapa. Consulte [revisão prévia à abertura do repositório](docs/publicacao-repositorio.md).
 
-Origem pretendida: `https://wheekflow.statichost.page` (disponibilidade ainda não confirmada). Avisos complementares versionados em `third-party/`, com proveniência e integridade vinculadas ao lockfile. Não constituem licença do código próprio.
+Origem do projeto: `https://wheekflow.eurobase.dev` (publicação não realizada). Avisos complementares versionados em `third-party/`, com proveniência e integridade vinculadas ao lockfile. Não constituem licença do código próprio.
 
 Homologação de PDF real: `/tests/browser/pdf.html` no dev gera dois documentos fictícios pelo mesmo motor da aplicação, sem gravar dados no IndexedDB. Conferir arquivos baixados, não apenas a prévia de impressão.
 
 CI validada: [execução #20](https://github.com/pampadash/wheekflow/actions/runs/47172219648), 67 testes e build com origem, 24 avisos sem pendências.
 
-**Hospedagem atual planejada:** statichost.eu Hobby, upload ZIP manual do conteúdo de `dist`, sem integração Git. Cloudflare anterior é apenas referência histórica. [Roteiro](docs/hospedagem.md).
+**Hospedagem atual planejada:** Eurobase Free, GitHub limitado ao repositório WHEEKFLOW, branch main e build Wrangler somente assets. statichost.eu e Cloudflare são referências históricas. [Roteiro](docs/hospedagem.md).
 
 B32: origem candidata usada na CI e exigida no gate de release. O endereço só será considerado público após criação autorizada e homologação. Não publicar minutas.

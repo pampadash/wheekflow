@@ -70,3 +70,5 @@
 - B29: adapta preparação estática, cabeçalhos, CI e minutas para statichost.eu, sem deploy.
 
 - B32: corrige domínio gerenciado statichost.page, testa origem candidata e documenta procedimento final de publicação.
+
+- B36: adapta origem, build, cabeçalhos e documentos legais ao Eurobase Free, com vigência vinculada à publicação oficial autorizada. Sem deploy.
