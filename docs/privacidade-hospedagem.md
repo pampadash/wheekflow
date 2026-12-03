@@ -1,0 +1,36 @@
+# Avaliação de privacidade da hospedagem — B27
+
+Data: 03/12/2026. Escopo: Workers Static Assets Free, aplicação local-first sem Worker script, autenticação, API, publicidade, analytics ou dados de orçamentos enviados pela aplicação.
+
+| Fluxo | Dados e finalidade | Avaliação |
+| --- | --- | --- |
+| Upload de build | HTML/CSS/JS, fontes e imagens públicas | Hospedagem efetiva de conteúdo; não publicar backups, dados reais ou segredos. |
+| Acesso HTTPS | IP, navegador, URL/horário e sinais técnicos necessários à entrega/segurança | Possível tratamento pela Cloudflare em sua infraestrutura internacional; registros próprios do provedor não excluídos. |
+| Orçamentos/PDF | Perfil, clientes, CPF/CNPJ, preços, logo e documentos | IndexedDB e geração no dispositivo; não há API de envio da aplicação. Exportação e compartilhamento dependem do usuário. |
+| Suporte | Dados voluntariamente comunicados por e-mail/telefone | Fluxo distinto, sujeito aos serviços de comunicação e à política de conservação aprovada. |
+
+## Verificação contratual
+
+O DPA público v6.4, efetivo 03/04/2026, integra Self-Serve e prevê deveres de proteção de dados. A documentação LGPD da Cloudflare informa tratamento de metadados nos EUA/Europa; não é uma decisão de adequação da ANPD. A seção 7.3 do DPA prevê conformidade com a lei aplicável quando o Global PRP não é reconhecido. Não identificamos cláusulas brasileiras incorporadas explicitamente ou outro mecanismo brasileiro determinado para este serviço no texto público.
+
+A Resolução ANPD 19/2024 distingue transferência entre agentes (art. 5º) de coleta direta pelo agente no exterior (art. 6º). Esta última não caracteriza transferência, mas continua sujeita à LGPD quando aplicável. O fluxo direto navegador→Cloudflare reduz a exposição, porém não basta para concluir, sem análise dos papéis e operações, que todo tratamento de metadados constitui coleta direta. A ANPD reconhece adequação da UE pela Resolução 32/2026 e informa não ter reconhecido cláusulas-padrão estrangeiras equivalentes. DPF e SCCs europeias não são automaticamente mecanismos brasileiros.
+
+## Medidas e pendências
+
+- Plano Free, ausência de aplicações e subdomínio confirmados nas capturas do titular; nenhum identificador administrativo arquivado.
+- Configuração proposta: observability.enabled=false, sem exportação de logs, Worker script, bindings ou analytics. Não afeta registros próprios da infraestrutura.
+- A resposta da IA do provedor não é parecer vinculante nem comprovação contratual específica.
+- Consulta ao canal de privacidade sobre classificação dos fluxos, mecanismo brasileiro aplicável e retenção de metadados. Não contratar recursos adicionais.
+- Após publicação autorizada, conferir cookies, requisições, headers e configuração do serviço. Não inventar duração de logs ou prometer ausência total de registros.
+- Minutas ainda não vigentes e gate mantido até decisão fundamentada. Sem certificação LGPD.
+
+## Fontes oficiais consultadas
+
+- https://www.cloudflare.com/cloudflare-customer-dpa/
+- https://www.cloudflare.com/trust-hub/brazil-lgpd/
+- https://www.cloudflare.com/privacypolicy/
+- https://www.cloudflare.com/gdpr/subprocessors/
+- https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-19-de-23-de-agosto-de-2024
+- https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados
+- https://developers.cloudflare.com/workers/observability/logs/workers-logs/
+- https://developers.cloudflare.com/workers/wrangler/configuration/

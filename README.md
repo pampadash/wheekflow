@@ -13,7 +13,7 @@
 
 O WHEEKFLOW é uma aplicação web para precificação e elaboração de orçamentos de design gráfico, web design e serviços correlatos. Combina uma experiência editorial responsiva com cálculo exato de valores, histórico de versões e emissão local de PDF.
 
-> **Estado (03/12/2026):** candidato 1.0.0 em preparação, ainda não lançado. CI efetiva aprovada no 8ca0185 (67/67, build, HTTP e auditoria) e revisão jurídica no 9d5c262 (run 47174223321 success). Condições gerais aprovadas pelo responsável; verificação final da Cloudflare, vigência jurídica e nova CI pendentes. Não há autorização de merge, tag ou deploy.
+> **Estado (03/12/2026):** candidato 1.0.0 não lançado. CI do candidato 11ad48a aprovada; Workers Free confirmado em B27. Condições gerais aprovadas. Avaliação da hospedagem em [privacidade-hospedagem.md](docs/privacidade-hospedagem.md); vigência jurídica e CI do último ajuste pendentes. Sem autorização de merge, tag ou deploy.
 
 ## O que você pode fazer
 

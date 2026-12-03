@@ -17,4 +17,4 @@ Sem backend, conta, PWA, sincronização entre dispositivos ou garantia de uso o
 
 ## Aprovação de publicação
 
-Condições gerais aprovadas em 03/12/2026. Plano Free e configurações reais do provedor, transferência internacional e vigência jurídica ainda devem ser verificados. Candidato deve passar CI no SHA exato; merge, tag anotada v1.0.0, release e deploy dependem de autorização específica. Não publicar minutas. Repositório continuará privado até depois de deploy homologado e revisão de exposição.
+Condições gerais aprovadas em 03/12/2026. Plano Free confirmado em B27; mecanismo brasileiro aplicável a metadados, verificação final e vigência jurídica ainda pendentes. Candidato deve passar CI no SHA exato; merge, tag anotada v1.0.0, release e deploy dependem de autorização específica. Não publicar minutas. Repositório continuará privado até depois de deploy homologado e revisão de exposição.
