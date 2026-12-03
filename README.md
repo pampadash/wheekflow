@@ -38,3 +38,6 @@ Workflow `.github/workflows/wheekflow-ci.yml`. O job fica bloqueado até `WHEEKF
 Abertura e navegação baseadas na linguagem editorial final do CRONOSSOM V11. Movimento por rolagem nativa, sem WebGL/vídeo/novas dependências. Homologação visual em ambos os temas pendente.
 
 A hero animada não depende de tela cheia: a altura útil ajusta a composição, e o modo estático decorre da preferência de movimento reduzido. O usuário pode ativar efeitos apenas na sessão.
+
+## SEO e documentos estáticos
+Vite MPA com quatro entradas HTML. Para build de publicação, defina WHEEKFLOW_SITE_ORIGIN com a origem HTTPS confirmada. O sitemap e canonical usam essa origem; sem ela não há URLs inventadas. robots.txt permite rastreamento. Fontes Inter/Anton locais e favicon conforme tema do navegador. As minutas legais permanecem não vigentes até revisão.

@@ -40,3 +40,5 @@
 - Reconstrução da hero com narrativa contínua V11, marca em profundidade, trilhos e gráfico, movimento em janela normal e layout adaptativo.
 
 - Refinamento visual, tipografia local Inter/Anton, profundidade da marca, navegação morph, fades adaptativos, controle de rolagem e créditos.
+
+- Entradas HTML de documentos legais, favicon adaptativo, SEO/OG e arquivos públicos, sem restrições de indexação no código.

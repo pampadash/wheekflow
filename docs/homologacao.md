@@ -22,3 +22,6 @@ Status em 02/12/2026: 39 testes e build do head 43e5f89 aprovados pelo responsá
 - Verificar viewport de 1280×540, 1280×600, 1280×719, 1440×900 e 390×844 (dimensões CSS, não resolução física). A animação não deve ser desativada por dimensão. Texto, botões, símbolo e rodapé devem permanecer legíveis e sem colisão no estado estável de cada ato. Conferir foco e acesso a todos os CTAs.
 - Testar Explorar a experiência, Ir ao espaço de trabalho, voltar ao Início, preferência de movimento reduzido e opt-in nesta sessão; observar ausência de loop de animação após repouso.
 - A representação de composição é decorativa, não gráfico de valores reais. Conferir fidelidade ao movimento de referência V11 e aprovar a direção de arte antes do deploy.
+
+## B17
+Testar npm ci, 57 testes, build, dev e preview das quatro entradas; links em nova aba, favicon em tema do navegador, metadados e sitemap com origem de publicação, teclado e contraste, fades e 3D, morph/fallback, rolagem suave e movimento reduzido. Não publicar minutas sem revisão e aprovação.
