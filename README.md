@@ -41,3 +41,5 @@ A hero animada não depende de tela cheia: a altura útil ajusta a composição,
 
 ## SEO e documentos estáticos
 Vite MPA com quatro entradas HTML. Para build de publicação, defina WHEEKFLOW_SITE_ORIGIN com a origem HTTPS confirmada. O sitemap e canonical usam essa origem; sem ela não há URLs inventadas. robots.txt permite rastreamento. Fontes Inter/Anton locais e favicon conforme tema do navegador. As minutas legais permanecem não vigentes até revisão.
+
+As imagens OG clara e escura são PNGs 1200×630, com SVGs de apoio. O tema do navegador determina o favicon; a plataforma de compartilhamento escolhe a imagem OG. Use `npm ci` após esta atualização e confirme que o host serve as quatro entradas HTML diretamente.

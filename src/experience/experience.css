@@ -82,3 +82,6 @@ body,button,input,select,textarea{font-family:"Inter Variable",Inter,"Segoe UI",
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.wf-nav nav,.wf-arrived,.workspace .page-content{animation:none!important}.wf-nav-indicator{transition:none!important}}
 @media(forced-colors:active){.split-workspace>.editor-scroll,.split-workspace>.summary-panel{mask-image:none}.wf-nav nav,.floating-dialog{background:Canvas;backdrop-filter:none}*{scrollbar-width:auto}*::-webkit-scrollbar{display:revert}}
 @media print{.split-workspace>.editor-scroll,.split-workspace>.summary-panel{mask-image:none}.app-footer{display:none!important}.workspace .page-content{animation:none!important;filter:none!important}}
+
+/* Mantém a área clicável e a leitura em janelas estreitas. */
+.wf-nav-links:has(:focus-visible){scroll-snap-type:none}.wf-nav .wf-theme select{min-height:38px}.wf-stage-footer button:focus-visible{outline-offset:0}.wf-footer-credit strong{font-size:12px}.wf-inner-main .wf-page-heading{position:relative;z-index:0}

@@ -24,4 +24,6 @@ Status em 02/12/2026: 39 testes e build do head 43e5f89 aprovados pelo responsá
 - A representação de composição é decorativa, não gráfico de valores reais. Conferir fidelidade ao movimento de referência V11 e aprovar a direção de arte antes do deploy.
 
 ## B17
-Testar npm ci, 57 testes, build, dev e preview das quatro entradas; links em nova aba, favicon em tema do navegador, metadados e sitemap com origem de publicação, teclado e contraste, fades e 3D, morph/fallback, rolagem suave e movimento reduzido. Não publicar minutas sem revisão e aprovação.
+Testar npm ci, 58 testes, build, dev e preview das quatro entradas; links em nova aba, favicon em tema do navegador, metadados e sitemap com origem de publicação, teclado e contraste, fades e 3D, morph/fallback, rolagem suave e movimento reduzido. Não publicar minutas sem revisão e aprovação.
+
+Validar PNGs de compartilhamento, resposta HTTP das três rotas, contraste real em estados interativos e ausência de regressão da impressão; configurar WHEEKFLOW_SITE_ORIGIN apenas com domínio confirmado.
