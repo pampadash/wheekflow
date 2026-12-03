@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 10
     env:
       CI: 'true'
+      # Origem planejada confirmada; valida SEO sem publicar o site.
+      WHEEKFLOW_SITE_ORIGIN: 'https://wheekflow.pampadash.workers.dev'
     steps:
       - uses: actions/checkout@v6
         with:

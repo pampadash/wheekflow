@@ -13,7 +13,7 @@
 
 O WHEEKFLOW é uma aplicação web para precificação e elaboração de orçamentos de design gráfico, web design e serviços correlatos. Combina uma experiência editorial responsiva com cálculo exato de valores, histórico de versões e emissão local de PDF.
 
-> **Estado (03/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 67/67, build com origem de produção e HTTP preview aprovados no commit `d66a42e`; 24 avisos de terceiros, zero pendências. B17 recebeu aceite visual qualitativo; B18 aprovado integralmente pelo responsável; B23 em homologação final de navegador e lançamento. CI efetiva, homologação integrada, PDF multipágina, fechamento jurídico, hospedagem e publicação pendentes.
+> **Estado (03/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 67/67, build com origem de produção e HTTP preview aprovados no commit `d66a42e`; 24 avisos de terceiros, zero pendências. B17 recebeu aceite visual qualitativo; B18 aprovado integralmente pelo responsável; B24 registra aceite dos testes dev de PDF e armazenamento e verificação do orçamento GitHub. CI efetiva, revisão jurídica, confirmação do plano Cloudflare e publicação pendentes.
 
 ## O que você pode fazer
 
@@ -58,7 +58,7 @@ npm run preview
 
 ## Qualidade e testes
 
-Última evidência integral: 67/67 testes Node, build 24,82 s, check:build, HTTP preview, 24 avisos de terceiros sem pendências e npm audit sem vulnerabilidades reportadas em d66a42e. Origem de produção validada localmente. Teste isolado de migração e concorrência: `/tests/browser/storage.html` no dev; utiliza banco descartável. Acessibilidade não certificada. CI condicionada à variável `WHEEKFLOW_CI_ENABLED=true` somente após verificar franquia e bloqueio de gastos. Job ignorado não equivale a validação.
+Última evidência integral: 67/67 testes Node, build 24,82 s, check:build, HTTP preview, 24 avisos de terceiros sem pendências e npm audit sem vulnerabilidades reportadas em d66a42e. Origem de produção validada localmente. Teste isolado de migração e concorrência: `/tests/browser/storage.html` no dev; utiliza banco descartável. Acessibilidade não certificada. CI condicionada à variável `WHEEKFLOW_CI_ENABLED=true`; franquia e orçamento Actions US$0 com bloqueio verificados em B24. Ativação manual ainda pendente. Job ignorado não equivale a validação.
 
 ## Estrutura
 

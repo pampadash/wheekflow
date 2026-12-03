@@ -58,3 +58,5 @@
 - B22: avisos complementares de brotli e dfa com proveniência, teste de integridade e origem Cloudflare planejada.
 
 - B23: registra homologação local com origem de produção e adiciona fixtures dev para inspeção de PDF real, sem modificar o motor.
+
+- B24: registra aceite dos testes de navegador, orçamento bloqueante GitHub e validação SEO com origem planejada na CI.
