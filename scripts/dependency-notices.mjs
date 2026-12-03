@@ -1,6 +1,7 @@
 // Reúne os avisos originais dos pacotes instalados, sem distribuir fontes proprietárias.
 import {readFile,readdir,writeFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
+import {readReviewedNotice} from './reviewed-notices.mjs'
 const lock=JSON.parse(await readFile('package-lock.json','utf8'))
 const entries=[],missing=[]
 for(const [path,info] of Object.entries(lock.packages).sort(([a],[b])=>a.localeCompare(b))){
@@ -12,6 +13,8 @@ for(const [path,info] of Object.entries(lock.packages).sort(([a],[b])=>a.localeC
  const label=path.split('node_modules/').at(-1)+'@'+info.version
  const texts=[]
  for(const name of names){const body=await readFile(resolve(folder,name),'utf8');if(body.trim())texts.push('--- '+name+' ---\n'+body.trim())}
+ const reviewed=await readReviewedNotice(path.split('node_modules/').at(-1),info)
+ if(reviewed)texts.push('--- Aviso complementar com proveniência ---\n'+reviewed.trim())
  if(!texts.length&&info.license==='BlueOak-1.0.0')texts.push('Blue Oak Model License 1.0.0: https://blueoakcouncil.org/license/1.0.0')
  if(!texts.length)missing.push(label)
  entries.push(label+' | '+(info.license??'não declarada')+'\n'+(texts.join('\n\n')||'[REVISÃO PENDENTE: aviso original não localizado]'))

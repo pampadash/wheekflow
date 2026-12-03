@@ -40,3 +40,5 @@ Executar npm run validate (65 testes esperados), npm audit; conferir licença, a
 ## B21 — Evidência integral local
 Head 0920ea7: npm ci adicionou 42 pacotes, audit 43, 0 vulnerabilidades, aviso esbuild postinstall não autorizado (build passou). npm run validate 65/65 testes, 18211,1169 ms; Vite 7.3.8, 72 módulos, build 57,92 s; chrome JS gzip 72,89 KB + home 25,59 KB; PDF lazy 318,51 KB gzip (aviso chunk >500 KB), Lenis lazy 5,46 KB gzip. Avisos de terceiros: 24 pacotes, pendências brotli@2.2.0 e dfa@2.0.0. check:build PASS e smoke HTTP /, /termos/, /privacidade/, /cookies/, assets e 404 PASS; npm audit zero reportado. Não equivale a CI, PDF real multipágina, auditoria WCAG, host público ou release.
 B21 acrescenta um teste JSON-LD (66 esperados); execução integral pendente. Nenhum ajuste visual. Validar novamente após solucionar avisos.
+
+B22: validar com WHEEKFLOW_SITE_ORIGIN=https://wheekflow.pampadash.workers.dev; conferir 67 testes, 0 avisos pendentes esperados (não comprovados), canonical/OG/sitemap e HTTP local. Minutas ainda não vigentes; check:release deve bloquear.

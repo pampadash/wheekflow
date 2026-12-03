@@ -54,3 +54,5 @@
 - B20 complemento: canais públicos de e-mail e telefone, licença proprietária com ressalvas GitHub e checklist para abertura do repositório após deploy.
 
 - B21: sincronização de JSON-LD e versão, semântica de fallback HTML, textos alternativos de compartilhamento e reforço das regras de engenharia e publicação.
+
+- B22: avisos complementares de brotli e dfa com proveniência, teste de integridade e origem Cloudflare planejada.

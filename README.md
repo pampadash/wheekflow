@@ -107,3 +107,5 @@ O comando `npm run check:release` é um gate técnico adicional: exige a origem 
 
 ## Licença e contato
 Código próprio sob [licença proprietária](LICENSE); as dependências e fontes mantêm suas licenças. A publicação gratuita está em preparação para Cloudflare Workers Static Assets Free. Contato público: [yanveloso1611@gmail.com](mailto:yanveloso1611@gmail.com) · +55 (91) 9 8074-2854. O repositório permanecerá privado até depois do deploy autorizado e da revisão de exposição pública. A futura visibilidade pública não equivale a código aberto; são respeitadas as permissões de visualização e fork do GitHub. Não há autorização de deploy ou de mudança de visibilidade nesta etapa. Consulte [revisão prévia à abertura do repositório](docs/publicacao-repositorio.md).
+
+Origem planejada: `https://wheekflow.pampadash.workers.dev` (ainda não publicada). Avisos complementares versionados em `third-party/`, com proveniência e integridade vinculadas ao lockfile. Não constituem licença do código próprio.

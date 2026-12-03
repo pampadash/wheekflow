@@ -1,0 +1,20 @@
+{
+  "brotli@2.2.0": {
+    "name": "brotli",
+    "version": "2.2.0",
+    "integrity": "sha512-rgAdFn9g2B2bY1zSaojrjamA6aa7zrt8iFfGr4rziJv6aCg2CT5beDXo15vXv+tM3qRI6kiOPfZOUtfaLCK/8w==",
+    "gitHead": "b382e31f2aec134a22003303c1e8aaa8bfe9ea43",
+    "repo": "https://github.com/foliojs/brotli.js/tree/b382e31f2aec134a22003303c1e8aaa8bfe9ea43",
+    "readme": "readme.md",
+    "file": "brotli-2.2.0.txt"
+  },
+  "dfa@2.0.0": {
+    "name": "dfa",
+    "version": "2.0.0",
+    "integrity": "sha512-4Z/ig4JY/6CyXaPvkjuJu7q5+6SikugixA/1wf/52A9Z+WOJr8NFKd60pv6KCwsdVdDmCCE3JrGwPFYxNcw8xw==",
+    "gitHead": "0205982a2a4fff76a43ca0b678460925b409e1e9",
+    "repo": "https://github.com/foliojs/dfa/tree/0205982a2a4fff76a43ca0b678460925b409e1e9",
+    "readme": "README.md",
+    "file": "dfa-2.0.0.txt"
+  }
+}
