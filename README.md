@@ -13,7 +13,7 @@
 
 O WHEEKFLOW é uma aplicação web para precificação e elaboração de orçamentos de design gráfico, web design e serviços correlatos. Combina uma experiência editorial responsiva com cálculo exato de valores, histórico de versões e emissão local de PDF.
 
-> **Estado (03/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 54/54 e build aprovado no commit `68aba9d`. B17 recebeu aceite visual qualitativo; B18 aprovado integralmente pelo responsável; B20 em homologação técnica e preparação da Cloudflare. CI efetiva, homologação integrada, PDF multipágina, fechamento jurídico, hospedagem e publicação pendentes.
+> **Estado (03/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 65/65, build e HTTP preview aprovados no commit `0920ea7`; dois avisos de licença pendentes. B17 recebeu aceite visual qualitativo; B18 aprovado integralmente pelo responsável; B21 em otimização semântica e preparação final da Cloudflare. CI efetiva, homologação integrada, PDF multipágina, fechamento jurídico, hospedagem e publicação pendentes.
 
 ## O que você pode fazer
 
@@ -58,7 +58,7 @@ npm run preview
 
 ## Qualidade e testes
 
-Última evidência integral: 54/54 testes Node e build 18,36 s em 68aba9d. B17/B18 aguardam execução integral da suíte esperada de 65 testes, build, verificação de artefatos, auditoria de dependências e homologação de navegador. Teste isolado de migração e concorrência: `/tests/browser/storage.html` no dev; utiliza banco descartável. Acessibilidade não certificada. CI condicionada à variável `WHEEKFLOW_CI_ENABLED=true` somente após verificar franquia e bloqueio de gastos. Job ignorado não equivale a validação.
+Última evidência integral: 65/65 testes Node, build 57,92 s, check:build, HTTP preview e npm audit sem vulnerabilidades reportadas em 0920ea7. B21 acrescenta regressão SEO (66 testes esperados); falta resolver dois avisos MIT e homologar publicação. Teste isolado de migração e concorrência: `/tests/browser/storage.html` no dev; utiliza banco descartável. Acessibilidade não certificada. CI condicionada à variável `WHEEKFLOW_CI_ENABLED=true` somente após verificar franquia e bloqueio de gastos. Job ignorado não equivale a validação.
 
 ## Estrutura
 

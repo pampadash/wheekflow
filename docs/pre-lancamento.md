@@ -4,10 +4,10 @@ Data: 03/12/2026. Estado: desenvolvimento, PR #2 aberto. Nenhuma autorização d
 
 | Gate | Estado / evidência |
 | --- | --- |
-| Funcionalidade e cálculo | 54/54 testes no head 68aba9d (relato do responsável). B17/B18 ainda não executados integralmente. |
+| Funcionalidade e cálculo | 65/65 no head 0920ea7, relato do responsável; nova regressão SEO B21 pendente. |
 | Interface V11 | B18 aprovado integralmente pelo responsável em 02/12/2026; aceite visual registrado. Homologação técnica e de acessibilidade permanece separada. |
-| Build estático | MPA e verificador automatizado preparados; executar npm run validate e npm run preview. |
-| Segurança | Auditoria npm anterior sem vulnerabilidades no escopo reportado; repetir no lockfile atual. Revisar CSP/cabeçalhos conforme host. |
+| Build estático | Build e HTTP preview aprovados no head 0920ea7; revalidar após B21. |
+| Segurança | npm audit zero reportado em 0920ea7; avisos MIT de brotli e dfa pendentes; repetir na versão final. Revisar CSP/cabeçalhos conforme host. |
 | Acessibilidade | Seis pares de contraste B17 aprovados matematicamente; teclado, foco, estados, redução e contraste real ainda pendentes. |
 | PDF e dados | Confirmar PDF direto multipágina real, migração V3, restauração e concorrência. |
 | Jurídico | Minutas não vigentes. Responsável e canal público definidos; minutas atualizadas para Cloudflare. Confirmar logs, retenção, transferências, revisão e vigência. |
@@ -32,3 +32,6 @@ B19: validate inclui smoke HTTP do preview, avisos de terceiros gerados no build
 B20: configuração estática e cabeçalhos preparados, licença proprietária registrada e minutas atualizadas. Confirmar origem HTTPS na conta Cloudflare, sem criar deployment, verificar condições efetivas de privacidade, executar suíte esperada 65, build, smoke, auditoria e CI. Depois da aprovação jurídica e técnica, solicitar autorização separada para merge/tag/deploy.
 
 Após o deploy autorizado e homologação pública, revisar [exposição do repositório](publicacao-repositorio.md) antes de alterar visibilidade. Não confundir acesso ao código com licença aberta. Canal público de e-mail e telefone confirmados pelo responsável; minutas seguem não vigentes até revisão final.
+
+B21: Head 0920ea7: npm ci adicionou 42 pacotes, audit 43, 0 vulnerabilidades, aviso esbuild postinstall não autorizado (build passou). npm run validate 65/65 testes, 18211,1169 ms; Vite 7.3.8, 72 módulos, build 57,92 s; chrome JS gzip 72,89 KB + home 25,59 KB; PDF lazy 318,51 KB gzip (aviso chunk >500 KB), Lenis lazy 5,46 KB gzip. Avisos de terceiros: 24 pacotes, pendências brotli@2.2.0 e dfa@2.0.0. check:build PASS e smoke HTTP /, /termos/, /privacidade/, /cookies/, assets e 404 PASS; npm audit zero reportado. Não equivale a CI, PDF real multipágina, auditoria WCAG, host público ou release.
+Manter gate check:release para avisos ausentes. Obter textos originais e proveniência por versão antes de incorporar; não fabricar copyright nem usar licença genérica. Tag anotada v1.0.0 somente após aprovação de versão, CI verde, main estável, revisão legal/origem; não criar tag nesta etapa.

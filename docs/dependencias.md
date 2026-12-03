@@ -98,3 +98,6 @@ Fonte: package-lock.json v3 no commit 74edc5f. 92 entradas de pacotes, incluindo
 | `node_modules/lenis` | 1.3.28 | MIT | Execução |
 
 O build reúne arquivos LICENSE, COPYING, NOTICE, COPYRIGHT e OFL disponíveis nas raízes dos pacotes de execução instalados, em dist/third-party-notices.txt. BlueOak-1.0.0 também admite referência ao texto oficial https://blueoakcouncil.org/license/1.0.0. Pendências devem ser revistas antes do lançamento; não é inventário exaustivo de componentes internos de cada dependência. Fontes locais OFL-1.1. A licença do código próprio ainda deve ser confirmada; não confundir uso público do site com autorização de redistribuição do código.
+
+## B21 — Pendências de avisos (03/12/2026)
+Build 0920ea7 registrou 24 pacotes de execução e dois avisos ausentes: brotli@2.2.0 e dfa@2.0.0, ambos MIT no lockfile. Consulta ao npm e repositórios de origem identificou a declaração MIT, mas textos originais das versões exatas não recuperados. Obter `npm view brotli@2.2.0 gitHead repository license --json` e equivalente dfa; inspecionar arquivos locais/LICENSE, COPYING, NOTICE, README e cabeçalhos. Registrar proveniência exata dos avisos; manter bloqueio de release enquanto faltarem. Não substituir por texto MIT sem titularidade confirmada. Sem upgrade ou nova dependência.

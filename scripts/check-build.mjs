@@ -3,6 +3,7 @@ import {resolve} from 'node:path'
 import {routes,siteOrigin} from './site-metadata.mjs'
 const origin=siteOrigin(process.env.WHEEKFLOW_SITE_ORIGIN)
 const root=resolve('dist'),release=process.argv.includes('--release')
+const {version}=JSON.parse(await readFile('package.json','utf8'))
 if(release&&!origin)throw Error('Publicação bloqueada: defina WHEEKFLOW_SITE_ORIGIN com a origem HTTPS confirmada.')
 async function exists(path){const file=resolve(root,path.replace(/^\//,''));if(!(await stat(file)).isFile())throw Error('Arquivo ausente: '+path)}
 for(const path of routes){
@@ -12,6 +13,8 @@ for(const path of routes){
  if(path==='/'?!html.includes('id="root"'):!html.includes('id="conteudo"')||!html.includes('id="wf-legal-root"'))throw Error('Entrada incorreta: '+file)
  for(const match of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g))await exists(match[1])
  if(!html.includes('wheekflow-og-dark.png')||!html.includes('wheekflow-og-light.png'))throw Error('Metadados OG incompletos: '+file)
+ if(!html.includes('name="twitter:image:alt"'))throw Error('Texto alternativo de compartilhamento ausente: '+file)
+ if(path==='/'){const match=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);if(!match)throw Error('JSON-LD ausente');const data=JSON.parse(match[1]);if(data.softwareVersion!==version||(origin&&data.url!==origin+'/'))throw Error('JSON-LD divergente de versão ou origem')}
  if(origin&&!html.includes('rel="canonical" href="'+origin+path+'"'))throw Error('Canonical divergente: '+file)
 }
 for(const name of ['favicon.svg','favicon-light.svg','favicon-dark.svg','wheekflow-og-light.png','wheekflow-og-dark.png','llms.txt','robots.txt','sitemap.xml','third-party-notices.txt'])await exists(name)

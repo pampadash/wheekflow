@@ -52,3 +52,5 @@
 - B20: configuração Cloudflare apenas assets, cabeçalhos de segurança, licença proprietária e minutas jurídicas atualizadas com contato autorizado.
 
 - B20 complemento: canais públicos de e-mail e telefone, licença proprietária com ressalvas GitHub e checklist para abertura do repositório após deploy.
+
+- B21: sincronização de JSON-LD e versão, semântica de fallback HTML, textos alternativos de compartilhamento e reforço das regras de engenharia e publicação.
