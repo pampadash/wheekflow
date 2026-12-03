@@ -36,3 +36,5 @@
 - Reforço de capacidade em históricos legados e correção de colagem de e-mail completo.
 
 - Página inicial com narrativa animada, marca, navegação flutuante e indicador de página; base editorial para refinamento.
+
+- Reconstrução da hero com narrativa contínua V11, marca em profundidade, trilhos e gráfico, movimento em janela normal e layout adaptativo.

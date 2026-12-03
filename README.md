@@ -36,3 +36,5 @@ Workflow `.github/workflows/wheekflow-ci.yml`. O job fica bloqueado até `WHEEKF
 
 ## Experiência visual
 Abertura e navegação baseadas na linguagem editorial final do CRONOSSOM V11. Movimento por rolagem nativa, sem WebGL/vídeo/novas dependências. Homologação visual em ambos os temas pendente.
+
+A hero animada não depende de tela cheia: a altura útil ajusta a composição, e o modo estático decorre da preferência de movimento reduzido. O usuário pode ativar efeitos apenas na sessão.
