@@ -1,4 +1,4 @@
-# Hospedagem — decisão pendente (B19)
+# Hospedagem — Cloudflare Workers Static Assets Free (B20)
 
 Consulta de 02/12/2026 às fontes oficiais. Não contratar, cadastrar cartão, criar projeto remoto, publicar ou ativar integração automática antes de autorização.
 
@@ -19,3 +19,8 @@ Fontes:
 - https://docs.github.com/en/billing/how-tos/set-up-budgets
 
 CI privada: execução 47015260012 no SHA 74edc5f retornou skipped, sem status de aprovação. Confirmar franquia disponível e orçamento com Stop usage when budget limit is reached; não ativar WHEEKFLOW_CI_ENABLED sem essa evidência. Não usar minutos pagos.
+
+## Decisão de 03/12/2026
+Usuário aprovou Cloudflare Workers Static Assets Free, licença proprietária e canal público de contato. Sem autorização de deploy. Configuração versionada em `wrangler.jsonc`: nome proposto wheekflow, origem workers.dev a definir pela conta, previews desativados, somente assets, MPA, 404 sem fallback SPA. Nenhum Worker remoto criado. Não conectar GitHub para deploy automático nesta fase. A versão inicial poderá ser publicada manualmente após aprovação e validação, com Wrangler autenticado na conta correta, sem incluir credenciais no repo. Confirmar disponibilidade do nome e subdomínio da conta no painel https://dash.cloudflare.com/ antes de definir WHEEKFLOW_SITE_ORIGIN. Não usar domínio fictício.
+
+Cabeçalhos de produção em public/_headers: nosniff, referrer, proteção de framing, permissões câmera/microfone/geolocalização desabilitadas, CSP inicial limitada a object-src/base-uri/frame-ancestors/form-action (não restringe ainda todos os scripts/conexões); cache longo só para assets com hash. Conferir no host após autorização; Vite preview não interpreta regras Cloudflare. Não ativar analytics, Workers Paid ou outras funcionalidades. Confirmar logs, configurações de segurança, DPA e mecanismos aplicáveis de transferência internacional. Fontes: https://developers.cloudflare.com/workers/static-assets/headers/ ; https://www.cloudflare.com/privacypolicy/ ; https://www.cloudflare.com/pt-br/cloudflare-customer-dpa/ ; https://www.cloudflare.com/cookie-policy/ ; https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados .

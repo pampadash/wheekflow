@@ -33,3 +33,6 @@ Verificar assinatura ORÇAMENTOS, expansão da navbar, indicador e foco horizont
 
 ## B19
 Aceite visual integral B18 registrado. Executar npm run validate (inclui HTTP preview, arquivos e 404) e npm audit; verificar avisos de terceiros em dist/third-party-notices.txt. Homologar PDF e migração v3 com dados fictícios. CI 47015260012 skipped, não verde. Escolher provedor, origem e canal de contato, revisar minutas e confirmar licença própria.
+
+## B20 — Preparação Cloudflare e jurídica (03/12/2026)
+Executar npm run validate (65 testes esperados), npm audit; conferir licença, avisos de terceiros e minutas com contato. Confirmar arquivo _headers no build e configuração estática. O preview local não prova aplicação dos headers Cloudflare; após autorização de deploy, conferir HTTP, CSP, PDF, cache, cookies e ausência de analytics no host real. CI e origem ainda pendentes.

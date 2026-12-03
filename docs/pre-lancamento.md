@@ -1,6 +1,6 @@
 # Pré-lançamento — WHEEKFLOW
 
-Data: 02/12/2026. Estado: desenvolvimento, PR #2 aberto. Nenhuma autorização de merge, tag, release ou deploy.
+Data: 03/12/2026. Estado: desenvolvimento, PR #2 aberto. Nenhuma autorização de merge, tag, release ou deploy.
 
 | Gate | Estado / evidência |
 | --- | --- |
@@ -10,10 +10,10 @@ Data: 02/12/2026. Estado: desenvolvimento, PR #2 aberto. Nenhuma autorização d
 | Segurança | Auditoria npm anterior sem vulnerabilidades no escopo reportado; repetir no lockfile atual. Revisar CSP/cabeçalhos conforme host. |
 | Acessibilidade | Seis pares de contraste B17 aprovados matematicamente; teclado, foco, estados, redução e contraste real ainda pendentes. |
 | PDF e dados | Confirmar PDF direto multipágina real, migração V3, restauração e concorrência. |
-| Jurídico | Minutas não vigentes. Confirmar responsável/canal, hospedagem, logs, retenção, transferências e revisão de conteúdo. |
-| Hospedagem/SEO | Confirmar serviço gratuito e origem HTTPS; validar robots/sitemap/OG/canonical, rotas e ausência de custos. |
+| Jurídico | Minutas não vigentes. Responsável e canal público definidos; minutas atualizadas para Cloudflare. Confirmar logs, retenção, transferências, revisão e vigência. |
+| Hospedagem/SEO | Cloudflare Workers Static Assets Free escolhido; confirmar conta, subdomínio e origem HTTPS; validar robots/sitemap/OG/canonical, rotas e ausência de custos. |
 | CI | Execução 47015260012 no SHA 74edc5f consta skipped; confirmar franquia e orçamento antes de ativar. Exigir execução verde real no SHA exato. |
-| Release | Confirmar versão inicial, licença, integração e tag após todos os gates e autorização. |
+| Release | Licença proprietária aprovada; confirmar versão inicial, integração e tag após todos os gates e autorização. |
 
 ## Sequência curta
 
@@ -27,4 +27,6 @@ Não usar dados reais durante a homologação. Não confundir build local com de
 
 Antes do deploy, com origem real configurada e minutas revisadas, execute npm run check:release. O gate recusa ausência de origem ou marcadores de minuta. Não substitui aprovação legal, CI ou autorização de publicação.
 
-B19: validate inclui smoke HTTP do preview, avisos de terceiros gerados no build. Revisar docs/dependencias.md e docs/hospedagem.md. Recomendação de Cloudflare Workers Static Assets Free ainda não autorizada. Não publicar minutas.
+B19: validate inclui smoke HTTP do preview, avisos de terceiros gerados no build. Revisar docs/dependencias.md e docs/hospedagem.md. Cloudflare Workers Static Assets Free aprovado em B20; sem autorização de deploy. Não publicar minutas.
+
+B20: configuração estática e cabeçalhos preparados, licença proprietária registrada e minutas atualizadas. Confirmar origem HTTPS na conta Cloudflare, sem criar deployment, verificar condições efetivas de privacidade, executar suíte esperada 65, build, smoke, auditoria e CI. Depois da aprovação jurídica e técnica, solicitar autorização separada para merge/tag/deploy.

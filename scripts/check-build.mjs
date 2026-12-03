@@ -16,6 +16,8 @@ for(const path of routes){
 }
 for(const name of ['favicon.svg','favicon-light.svg','favicon-dark.svg','wheekflow-og-light.png','wheekflow-og-dark.png','llms.txt','robots.txt','sitemap.xml','third-party-notices.txt'])await exists(name)
 const notices=await readFile(resolve(root,'third-party-notices.txt'),'utf8');if(!notices.includes('WHEEKFLOW — Avisos de terceiros'))throw Error('Avisos de terceiros inválidos');if(release&&notices.includes('[REVISÃO PENDENTE:'))throw Error('Publicação bloqueada: revisar avisos de licenças de terceiros.')
+const cf=JSON.parse(await readFile('wrangler.jsonc','utf8'));if(cf.main||cf.assets?.binding||cf.assets?.run_worker_first||cf.assets?.directory!=='./dist'||cf.assets?.html_handling!=='auto-trailing-slash'||cf.assets?.not_found_handling!=='none')throw Error('Configuração Cloudflare deve servir apenas assets MPA.')
+await exists('_headers');const headers=await readFile(resolve(root,'_headers'),'utf8');for(const key of ['X-Content-Type-Options: nosniff','Referrer-Policy: strict-origin-when-cross-origin','X-Frame-Options: DENY','frame-ancestors \'none\''])if(!headers.includes(key))throw Error('Cabeçalho ausente: '+key)
 const xml=await readFile(resolve(root,'sitemap.xml'),'utf8'),robots=await readFile(resolve(root,'robots.txt'),'utf8')
 if(origin){for(const path of routes)if(!xml.includes('<loc>'+origin+path+'</loc>'))throw Error('Sitemap incompleto');if(!robots.includes('Sitemap: '+origin+'/sitemap.xml'))throw Error('Robots incompleto')}else if(xml.includes('<loc>'))throw Error('Origem não configurada, sitemap deveria estar vazio')
 if(release)console.log('PASS: gate técnico de origem e minutas; não substitui autorização, revisão jurídica ou CI.')

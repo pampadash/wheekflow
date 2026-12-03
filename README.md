@@ -13,7 +13,7 @@
 
 O WHEEKFLOW é uma aplicação web para precificação e elaboração de orçamentos de design gráfico, web design e serviços correlatos. Combina uma experiência editorial responsiva com cálculo exato de valores, histórico de versões e emissão local de PDF.
 
-> **Estado (02/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 54/54 e build aprovado no commit `68aba9d`. B17 recebeu aceite visual qualitativo; B18 aprovado integralmente pelo responsável; B19 em homologação técnica. CI efetiva, homologação integrada, PDF multipágina, fechamento jurídico, hospedagem e publicação pendentes.
+> **Estado (02/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 54/54 e build aprovado no commit `68aba9d`. B17 recebeu aceite visual qualitativo; B18 aprovado integralmente pelo responsável; B20 em homologação técnica e preparação da Cloudflare. CI efetiva, homologação integrada, PDF multipágina, fechamento jurídico, hospedagem e publicação pendentes.
 
 ## O que você pode fazer
 
@@ -58,7 +58,7 @@ npm run preview
 
 ## Qualidade e testes
 
-Última evidência integral: 54/54 testes Node e build 18,36 s em 68aba9d. B17/B18 aguardam execução integral da suíte esperada de 62 testes, build, verificação de artefatos, auditoria de dependências e homologação de navegador. Teste isolado de migração e concorrência: `/tests/browser/storage.html` no dev; utiliza banco descartável. Acessibilidade não certificada. CI condicionada à variável `WHEEKFLOW_CI_ENABLED=true` somente após verificar franquia e bloqueio de gastos. Job ignorado não equivale a validação.
+Última evidência integral: 54/54 testes Node e build 18,36 s em 68aba9d. B17/B18 aguardam execução integral da suíte esperada de 65 testes, build, verificação de artefatos, auditoria de dependências e homologação de navegador. Teste isolado de migração e concorrência: `/tests/browser/storage.html` no dev; utiliza banco descartável. Acessibilidade não certificada. CI condicionada à variável `WHEEKFLOW_CI_ENABLED=true` somente após verificar franquia e bloqueio de gastos. Job ignorado não equivale a validação.
 
 ## Estrutura
 
@@ -104,3 +104,6 @@ O comando `npm run check:release` é um gate técnico adicional: exige a origem 
 
 ## Dependências e hospedagem
 [Inventário de licenças](docs/dependencias.md) · [Alternativas gratuitas de hospedagem](docs/hospedagem.md). O build gera `third-party-notices.txt` com avisos dos pacotes instalados. `npm run validate` também testa as respostas HTTP do preview local, sem publicar o site.
+
+## Licença e contato
+Código próprio sob [licença proprietária](LICENSE); as dependências e fontes mantêm suas licenças. A publicação gratuita está em preparação para Cloudflare Workers Static Assets Free. Canal público de contato: yanveloso1611@gmail.com. Nenhum deploy autorizado até o fechamento dos gates.

@@ -48,3 +48,5 @@
 - Navegação jurídica compartilhada com fallback HTML, indicador morph, README editorial e verificação de artefatos do build.
 
 - Homologação B19: aceite visual, inventário de dependências, avisos de terceiros e smoke HTTP do build.
+
+- B20: configuração Cloudflare apenas assets, cabeçalhos de segurança, licença proprietária e minutas jurídicas atualizadas com contato autorizado.
