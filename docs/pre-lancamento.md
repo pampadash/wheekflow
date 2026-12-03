@@ -4,14 +4,14 @@ Data: 03/12/2026. Estado: desenvolvimento, PR #2 aberto. Nenhuma autorização d
 
 | Gate | Estado / evidência |
 | --- | --- |
-| Funcionalidade e cálculo | 65/65 no head 0920ea7, relato do responsável; nova regressão SEO B21 pendente. |
+| Funcionalidade e cálculo | 67/67 no head d66a42e, relato do responsável. |
 | Interface V11 | B18 aprovado integralmente pelo responsável em 02/12/2026; aceite visual registrado. Homologação técnica e de acessibilidade permanece separada. |
-| Build estático | Build e HTTP preview aprovados no head 0920ea7; revalidar após B21. |
-| Segurança | npm audit zero reportado em 0920ea7; avisos MIT de brotli e dfa pendentes; repetir na versão final. Revisar CSP/cabeçalhos conforme host. |
+| Build estático | Build com origem e HTTP preview aprovados no head d66a42e. |
+| Segurança | npm audit zero reportado e 24 avisos de terceiros sem pendências em d66a42e; repetir na versão final. Revisar CSP/cabeçalhos conforme host. |
 | Acessibilidade | Seis pares de contraste B17 aprovados matematicamente; teclado, foco, estados, redução e contraste real ainda pendentes. |
 | PDF e dados | Confirmar PDF direto multipágina real, migração V3, restauração e concorrência. |
 | Jurídico | Minutas não vigentes. Responsável e canal público definidos; minutas atualizadas para Cloudflare. Confirmar logs, retenção, transferências, revisão e vigência. |
-| Hospedagem/SEO | Cloudflare Workers Static Assets Free escolhido; confirmar conta, subdomínio e origem HTTPS; validar robots/sitemap/OG/canonical, rotas e ausência de custos. |
+| Hospedagem/SEO | Origem planejada validada localmente; confirmar Workers Free em Billing/Subscriptions. Validar entrega real após deploy autorizado. |
 | CI | Execução 47015260012 no SHA 74edc5f consta skipped; confirmar franquia e orçamento antes de ativar. Exigir execução verde real no SHA exato. |
 | Release | Licença proprietária aprovada; confirmar versão inicial, integração e tag após todos os gates e autorização. Repositório público somente depois do deploy, revisão e autorização específica. |
 
@@ -37,3 +37,14 @@ B21: Head 0920ea7: npm ci adicionou 42 pacotes, audit 43, 0 vulnerabilidades, av
 Manter gate check:release para avisos ausentes. Obter textos originais e proveniência por versão antes de incorporar; não fabricar copyright nem usar licença genérica. Tag anotada v1.0.0 somente após aprovação de versão, CI verde, main estável, revisão legal/origem; não criar tag nesta etapa.
 
 B22: origem planejada https://wheekflow.pampadash.workers.dev; subdomínio confirmado, aplicação ainda não criada. Avisos complementares de dependências preparados com fontes e versões exatas, aguardam build e revisão; 67 testes esperados. Nenhum deploy autorizado.
+
+
+## B23 — Validação local com origem de produção (03/12/2026)
+Head d66a42ed4ebf332d2f52d63d1ed264fd6b0933c7: responsável executou validate com WHEEKFLOW_SITE_ORIGIN=https://wheekflow.pampadash.workers.dev. 67/67 testes, 14089,0787 ms; Vite 7.3.8, 72 módulos, build 24,82 s; 24 avisos de terceiros, 0 pendências; check:build PASS; smoke HTTP /, /termos/, /privacidade/, /cookies/, assets e 404 PASS; npm audit 0 vulnerabilidades reportadas. PDF lazy 857,20 KB/gzip 318,51 KB, aviso chunk >500 KB não bloqueante. Não equivale a CI, avaliação jurídica, host real, PDF renderizado ou migração V3.
+Usuário considera plano gratuito por limites de 100k/200k; 100.000 requisições/dia de execução Worker compatíveis com Free, 20.000 arquivos por versão, requisições a assets grátis e ilimitadas segundo docs Cloudflare; não inferir plano efetivo pelos números nem identificar 200k sem rótulo. Confirmar Billing/Subscriptions sem Workers Paid. Adicionadas fixtures PDF exclusivamente dev, sem alterar IndexedDB, usando issue e downloadQuote reais, dois PDFs sintéticos: curto sem logo R$440,00 e longo com logo canvas, 40 itens, R$6.720,00; teste de total na fixture. Roteiro final enxuto com migração V3 isolada, revisão dos documentos legais, controle de custos GitHub e autorização. Fixtures não executadas neste ambiente; build anterior aprovado, arquivos dev fora das entradas MPA, verificar no navegador. Sem alterar dependências, motor PDF, cálculo, UI ou minutas; nenhuma ativação CI, merge, tag, release, deploy ou mudança de visibilidade.
+
+### Última rodada antes da aprovação jurídica e CI
+1. npm run dev; abrir /tests/browser/storage.html e /tests/browser/pdf.html. Guardar resultado PASS do armazenamento e os dois PDFs fictícios para inspeção. Não usar dados reais.
+2. Conferir plano Workers Free em Cloudflare Billing/Subscriptions e ausência de Workers Paid. Não mudar serviços. Conferir GitHub Billing and licensing: franquia de Actions disponível e orçamento com bloqueio de gasto excedente; não ativar variável sem confirmação.
+3. Ler as três minutas em /termos/, /privacidade/, /cookies/. Aprovar conteúdo ou solicitar correções; definir condições de tratamento técnico/suporte, retenção, instrumentos de transferência internacional, vigência vinculada à publicação. Não remover marcadores de minuta antes da aprovação.
+4. Após aprovação, preparar candidato 1.0.0, executar validação/CI no SHA exato e solicitar merge/tag/release/deploy separados.

@@ -56,3 +56,5 @@
 - B21: sincronização de JSON-LD e versão, semântica de fallback HTML, textos alternativos de compartilhamento e reforço das regras de engenharia e publicação.
 
 - B22: avisos complementares de brotli e dfa com proveniência, teste de integridade e origem Cloudflare planejada.
+
+- B23: registra homologação local com origem de produção e adiciona fixtures dev para inspeção de PDF real, sem modificar o motor.

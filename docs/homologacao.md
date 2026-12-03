@@ -1,6 +1,6 @@
 # Homologação antes da publicação
 
-Status em 02/12/2026: 54/54 testes e build do head 68aba9d aprovados pelo responsável; B17/B18 ainda sem nova evidência integral; migração v3 ainda sem evidência de execução. Não confundir inspeção com execução.
+Status em 03/12/2026: 67/67 testes, build com origem, check:build, HTTP preview e audit aprovados no head d66a42e; migração v3 e PDF real ainda sem nova evidência de execução. Não confundir inspeção com execução.
 
 ## Testes de aceitação
 - Exportar backup fictício, fechar abas antigas e atualizar. Executar npm test e npm run build.
@@ -42,3 +42,10 @@ Head 0920ea7: npm ci adicionou 42 pacotes, audit 43, 0 vulnerabilidades, aviso e
 B21 acrescenta um teste JSON-LD (66 esperados); execução integral pendente. Nenhum ajuste visual. Validar novamente após solucionar avisos.
 
 B22: validar com WHEEKFLOW_SITE_ORIGIN=https://wheekflow.pampadash.workers.dev; conferir 67 testes, 0 avisos pendentes esperados (não comprovados), canonical/OG/sitemap e HTTP local. Minutas ainda não vigentes; check:release deve bloquear.
+
+
+## B23 — Validação local com origem de produção (03/12/2026)
+Head d66a42ed4ebf332d2f52d63d1ed264fd6b0933c7: responsável executou validate com WHEEKFLOW_SITE_ORIGIN=https://wheekflow.pampadash.workers.dev. 67/67 testes, 14089,0787 ms; Vite 7.3.8, 72 módulos, build 24,82 s; 24 avisos de terceiros, 0 pendências; check:build PASS; smoke HTTP /, /termos/, /privacidade/, /cookies/, assets e 404 PASS; npm audit 0 vulnerabilidades reportadas. PDF lazy 857,20 KB/gzip 318,51 KB, aviso chunk >500 KB não bloqueante. Não equivale a CI, avaliação jurídica, host real, PDF renderizado ou migração V3.
+Usuário considera plano gratuito por limites de 100k/200k; 100.000 requisições/dia de execução Worker compatíveis com Free, 20.000 arquivos por versão, requisições a assets grátis e ilimitadas segundo docs Cloudflare; não inferir plano efetivo pelos números nem identificar 200k sem rótulo. Confirmar Billing/Subscriptions sem Workers Paid. Adicionadas fixtures PDF exclusivamente dev, sem alterar IndexedDB, usando issue e downloadQuote reais, dois PDFs sintéticos: curto sem logo R$440,00 e longo com logo canvas, 40 itens, R$6.720,00; teste de total na fixture. Roteiro final enxuto com migração V3 isolada, revisão dos documentos legais, controle de custos GitHub e autorização. Fixtures não executadas neste ambiente; build anterior aprovado, arquivos dev fora das entradas MPA, verificar no navegador. Sem alterar dependências, motor PDF, cálculo, UI ou minutas; nenhuma ativação CI, merge, tag, release, deploy ou mudança de visibilidade.
+
+PDF: abrir /tests/browser/pdf.html no dev, baixar TESTE-PDF-CURTO.pdf e TESTE-PDF-LONGO-R02.pdf, verificar R$ 440,00 e R$ 6.720,00, A4, texto selecionável, ausência de truncamento, logo e cabeçalho de tabela repetido, rodapé. A quantidade de páginas depende da renderização real; se não atingir três, ampliar fixture. Nenhum PDF gravado no banco.

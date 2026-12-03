@@ -13,7 +13,7 @@
 
 O WHEEKFLOW é uma aplicação web para precificação e elaboração de orçamentos de design gráfico, web design e serviços correlatos. Combina uma experiência editorial responsiva com cálculo exato de valores, histórico de versões e emissão local de PDF.
 
-> **Estado (03/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 65/65, build e HTTP preview aprovados no commit `0920ea7`; dois avisos de licença pendentes. B17 recebeu aceite visual qualitativo; B18 aprovado integralmente pelo responsável; B21 em otimização semântica e preparação final da Cloudflare. CI efetiva, homologação integrada, PDF multipágina, fechamento jurídico, hospedagem e publicação pendentes.
+> **Estado (03/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 67/67, build com origem de produção e HTTP preview aprovados no commit `d66a42e`; 24 avisos de terceiros, zero pendências. B17 recebeu aceite visual qualitativo; B18 aprovado integralmente pelo responsável; B23 em homologação final de navegador e lançamento. CI efetiva, homologação integrada, PDF multipágina, fechamento jurídico, hospedagem e publicação pendentes.
 
 ## O que você pode fazer
 
@@ -58,7 +58,7 @@ npm run preview
 
 ## Qualidade e testes
 
-Última evidência integral: 65/65 testes Node, build 57,92 s, check:build, HTTP preview e npm audit sem vulnerabilidades reportadas em 0920ea7. B21 acrescenta regressão SEO (66 testes esperados); falta resolver dois avisos MIT e homologar publicação. Teste isolado de migração e concorrência: `/tests/browser/storage.html` no dev; utiliza banco descartável. Acessibilidade não certificada. CI condicionada à variável `WHEEKFLOW_CI_ENABLED=true` somente após verificar franquia e bloqueio de gastos. Job ignorado não equivale a validação.
+Última evidência integral: 67/67 testes Node, build 24,82 s, check:build, HTTP preview, 24 avisos de terceiros sem pendências e npm audit sem vulnerabilidades reportadas em d66a42e. Origem de produção validada localmente. Teste isolado de migração e concorrência: `/tests/browser/storage.html` no dev; utiliza banco descartável. Acessibilidade não certificada. CI condicionada à variável `WHEEKFLOW_CI_ENABLED=true` somente após verificar franquia e bloqueio de gastos. Job ignorado não equivale a validação.
 
 ## Estrutura
 
@@ -109,3 +109,5 @@ O comando `npm run check:release` é um gate técnico adicional: exige a origem 
 Código próprio sob [licença proprietária](LICENSE); as dependências e fontes mantêm suas licenças. A publicação gratuita está em preparação para Cloudflare Workers Static Assets Free. Contato público: [yanveloso1611@gmail.com](mailto:yanveloso1611@gmail.com) · +55 (91) 9 8074-2854. O repositório permanecerá privado até depois do deploy autorizado e da revisão de exposição pública. A futura visibilidade pública não equivale a código aberto; são respeitadas as permissões de visualização e fork do GitHub. Não há autorização de deploy ou de mudança de visibilidade nesta etapa. Consulte [revisão prévia à abertura do repositório](docs/publicacao-repositorio.md).
 
 Origem planejada: `https://wheekflow.pampadash.workers.dev` (ainda não publicada). Avisos complementares versionados em `third-party/`, com proveniência e integridade vinculadas ao lockfile. Não constituem licença do código próprio.
+
+Homologação de PDF real: `/tests/browser/pdf.html` no dev gera dois documentos fictícios pelo mesmo motor da aplicação, sem gravar dados no IndexedDB. Conferir arquivos baixados, não apenas a prévia de impressão.
