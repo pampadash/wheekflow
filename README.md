@@ -1,45 +1,101 @@
-# WHEEKFLOW
+<div align="center">
+  <img src="public/wheekflow.svg" alt="Símbolo oficial do WHEEKFLOW" width="100" />
+  <h1>WHEEKFLOW</h1>
+  <p><strong>ORÇAMENTOS</strong></p>
+  <p><em>Nem todo valor é apenas um número.</em></p>
+  <p>Precifique, organize e revise seus serviços em um único espaço de trabalho.</p>
+  <p><strong>React · TypeScript · Vite · IndexedDB · pdfmake</strong></p>
+</div>
 
-*Nem todo valor é apenas um número*
+---
 
-Ferramenta de precificação e orçamentos profissionais para design gráfico, web design e serviços correlatos. Local-first, sem backend e sem PWA.
+## Sobre
 
-## Estado
-Desenvolvimento 0.1.0, não lançado. Branch funcional com editor, cálculo, perfil profissional, IndexedDB, histórico, modelos e prévia A4 para impressão/salvar PDF pelo navegador. Primeira entrega funcional aprovada localmente em 80e76a3 (13/13 testes, build em 5,30 s). Modelo documental V2 adotado, revisão de layout pendente. PDF direto e backup implementados; homologação de PDF multipágina, guia ampliado, documentos legais e CI em validação ou desenvolvimento. Não utilizar dados reais nesta etapa.
+O WHEEKFLOW é uma aplicação web para precificação e elaboração de orçamentos de design gráfico, web design e serviços correlatos. Combina uma experiência editorial responsiva com cálculo exato de valores, histórico de versões e emissão local de PDF.
+
+> **Estado (02/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 54/54 e build aprovado no commit `68aba9d`. B17 recebeu aceite visual qualitativo; B18 está em revisão. CI efetiva, homologação integrada, PDF multipágina, fechamento jurídico, hospedagem e publicação pendentes.
+
+## O que você pode fazer
+
+| Área | Recursos |
+| --- | --- |
+| **Precificar** | Cálculo por hora, complexidade, urgência, extras, ajustes e prévia comercial. |
+| **Orçamentos** | Emissão de PDF, histórico agrupado, até 10 grupos ativos e 10 versões ativas por grupo. |
+| **Modelos** | Escopos e parâmetros reutilizáveis sem alterar versões emitidas. |
+| **Lixeira** | Recuperação de grupos ou versões conforme capacidade; purga com confirmação. |
+| **Guia** | Metodologia e exemplos de precificação. |
+| **Configurações** | Perfil profissional, backup JSON e proteção contra sobrescrita concorrente. |
+| **Experiência** | Temas claro, escuro e automático; hero animada, morph, rolagem suave opcional e movimento reduzido. |
+
+## Interface
+
+<div align="center">
+  <img src="public/wheekflow-og-dark.png" alt="Identidade WHEEKFLOW em tema escuro" width="48%" />
+  <img src="public/wheekflow-og-light.png" alt="Identidade WHEEKFLOW em tema claro" width="48%" />
+</div>
+
+*Imagens de identidade e compartilhamento, não capturas da interface. A experiência é inspirada no CRONOSSOM V11, com fontes locais Inter e Anton, componentes flutuantes e movimento progressivo. Capturas de homologação ainda pendentes.*
+
+## Dados, privacidade e documentos
+
+Dados armazenados no IndexedDB v3, sem conta ou banco remoto de orçamentos. Exportação e importação de backup JSON não criptografado, com validação e confirmação. Faça cópias de segurança e feche versões antigas antes de atualizar. Em conflito entre abas, exporte dados não salvos e recarregue; não há mesclagem automática. O PDF é gerado no dispositivo (Carlito e Arimo como substitutos métricos). Não há PWA nem garantia de funcionamento offline.
 
 ## Desenvolvimento
-Node.js 24 e npm. Execute `npm ci`, `npm test`, `npm run build` e `npm run dev`. Lockfile versionado. Validação local reportada pelo responsável: Node 24.18.0, 8/8 testes, TypeScript e build Vite 7.3.8 aprovados; 0 vulnerabilidades reportadas na instalação. Instalação limpa com `npm ci`, testes e build aprovados em validação local reportada; protótipo aceito pelo responsável. CI e merge ainda pendentes. Consulte CONTEXTO-IA.md para evidências e limitações.
 
-## Referências
-- [Notion — fundamentação e continuidade](https://app.notion.com/p/429272055e228136bf73d42bd8525c35)
-- [CRONOSSOM v1.0.0](https://github.com/pampadash/gerador-cronogramas-sonoplastia/tree/v1.0.0), commit 699740cc67e02095a9a09cb28f675da478d35f32.
+Requisitos: Node.js 24, npm e Git.
+
+```bash
+npm ci
+npm run dev
+```
+
+Para validar e servir o build estático:
+
+```bash
+npm run validate
+npm run preview
+```
+
+## Qualidade e testes
+
+Última evidência integral: 54/54 testes Node e build 18,36 s em 68aba9d. B17/B18 aguardam execução integral da suíte esperada de 62 testes, build, verificação de artefatos, auditoria de dependências e homologação de navegador. Teste isolado de migração e concorrência: `/tests/browser/storage.html` no dev; utiliza banco descartável. Acessibilidade não certificada. CI condicionada à variável `WHEEKFLOW_CI_ENABLED=true` somente após verificar franquia e bloqueio de gastos. Job ignorado não equivale a validação.
+
+## Estrutura
+
+```text
+public/               Identidade, favicon, OG e arquivos públicos
+src/
+  components/         Campos, modais e prévia comercial
+  documents/          Definição e geração PDF
+  experience/         Navegação, identidade, motion e jurídicos
+  pricing/            Motor matemático exato
+  quotes/             Dados, validação, histórico e versões
+  storage/            IndexedDB e backup
+termos/               Termos de Uso e Serviço (HTML)
+privacidade/          Política de Privacidade (HTML)
+cookies/              Cookies e armazenamento (HTML)
+scripts/              Metadados e verificação do build
+tests/                Testes Node e navegador isolado
+docs/                 Contrato documental e homologação
+```
+
+## Documentação
+
 - [Contrato do PDF](docs/modelo-orcamento.md)
-- [Continuidade](CONTEXTO-IA.md)
+- [Roteiro de homologação](docs/homologacao.md)
+- [Registro de pré-lançamento](docs/pre-lancamento.md)
+- [Continuidade técnica](CONTEXTO-IA.md)
+- [Histórico de alterações](CHANGELOG.md)
+- [Referência visual CRONOSSOM v1.0.0](https://github.com/pampadash/gerador-cronogramas-sonoplastia/tree/v1.0.0)
 
-## PDF direto (em validação)
-A branch inclui pdfmake e fontes Fontsource. O lockfile já foi versionado; utilize `npm ci` para instalações limpas. Download direto e fallback de impressão disponíveis no histórico; validar PDF real antes de uso. Carlito e Arimo são substitutos métricos, não fontes proprietárias originais.
+## Publicação e versões
 
-## Validação de campos
-Documentos brasileiros e contatos opcionais são validados localmente quando preenchidos, na nova emissão. O sistema não consulta cadastros nem confirma titularidade ou existência. O lockfile do motor PDF foi registrado em f4f9fc7; npm install não é necessário se as dependências já estiverem atualizadas.
+O build MPA deve servir as quatro entradas HTML diretamente. Configure `WHEEKFLOW_SITE_ORIGIN` com a origem HTTPS confirmada para gerar canonical, sitemap e metadados absolutos. Sem origem, o build local é válido, mas não está pronto para publicação. Minutas legais não vigentes; revisar identidade, contato, hospedagem, registros técnicos e vigência. As versões oficiais seguem SemVer 2.0.0 com tags anotadas `vMAJOR.MINOR.PATCH` na main, após validação e autorização.
 
-## Concorrência local
-O IndexedDB v3 impede sobrescrita por uma aba desatualizada. Em conflito, exporte o estado não salvo e recarregue os dados persistidos; não há mesclagem automática. Feche versões antigas antes de atualizar. Com Vite dev, o teste isolado está em `/tests/browser/storage.html`; utiliza banco aleatório exclusivo, excluído ao final. Não é incluído no build de produção.
+## Créditos
 
-## Histórico e lixeira
-10 orçamentos ativos, até 10 versões ativas por orçamento. Excluir move à lixeira; restaurar verifica vagas; purga é definitiva. Backups incluem a lixeira. Se um backup exceder os limites ativos, a importação será rejeitada sem substituir dados. Feche abas antigas antes de migrar o banco.
+**Idealização, autoria, desenvolvimento e design:** Yan William Veloso da Costa (Amarath Pampadash).
 
-## Documentos legais e homologação
-Minutas estáticas em `/termos/`, `/privacidade/` e `/cookies/` (não vigentes). Revisar identificação, contato, hospedagem e LGPD antes do deploy. Roteiro: [docs/homologacao.md](docs/homologacao.md).
+---
 
-## CI
-Workflow `.github/workflows/wheekflow-ci.yml`. O job fica bloqueado até `WHEEKFLOW_CI_ENABLED=true` nas variáveis do repositório. Antes de ativar, verificar saldo incluído e orçamento que bloqueie gastos adicionais. Uma execução ignorada não valida o código. Exigir job efetivamente aprovado no SHA do PR antes de merge estável.
-
-## Experiência visual
-Abertura e navegação baseadas na linguagem editorial final do CRONOSSOM V11. Movimento por rolagem nativa, sem WebGL/vídeo/novas dependências. Homologação visual em ambos os temas pendente.
-
-A hero animada não depende de tela cheia: a altura útil ajusta a composição, e o modo estático decorre da preferência de movimento reduzido. O usuário pode ativar efeitos apenas na sessão.
-
-## SEO e documentos estáticos
-Vite MPA com quatro entradas HTML. Para build de publicação, defina WHEEKFLOW_SITE_ORIGIN com a origem HTTPS confirmada. O sitemap e canonical usam essa origem; sem ela não há URLs inventadas. robots.txt permite rastreamento. Fontes Inter/Anton locais e favicon conforme tema do navegador. As minutas legais permanecem não vigentes até revisão.
-
-As imagens OG clara e escura são PNGs 1200×630, com SVGs de apoio. O tema do navegador determina o favicon; a plataforma de compartilhamento escolhe a imagem OG. Use `npm ci` após esta atualização e confirme que o host serve as quatro entradas HTML diretamente.
+<div align="center"><strong>WHEEKFLOW · ORÇAMENTOS</strong><br />Do valor à proposta.</div>

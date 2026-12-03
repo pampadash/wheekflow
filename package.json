@@ -10,7 +10,10 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "check:build": "node scripts/check-build.mjs",
+    "validate": "npm test && npm run build && npm run check:build"
   },
   "dependencies": {
     "react": "^19.0.0",

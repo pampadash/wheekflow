@@ -3,7 +3,6 @@ import {createRoot} from 'react-dom/client'
 import {Footer} from './experience/Brand.tsx'
 import {initialPage} from './experience/routes.ts'
 import {useRouteMotion} from './experience/routeMotion.ts'
-import './experience/chrome.css'
 import './experience/fonts.ts'
 import {scrollPreference,useScrollPreference,usePanelFades,useSectionArrival} from './experience/presentation.ts'
 import {calculateUnit,formatBRL,type Extra,type Urgency} from './pricing/engine.ts'
@@ -22,6 +21,7 @@ import './workspace.css'
 import {Navigation,pages,type Page} from './experience/Navigation.tsx'
 import {HomeExperience} from './experience/HomeExperience.tsx'
 import './experience/experience.css'
+import './experience/chrome.css'
 const urgencyOptions:[Urgency,string][]=[['normal','Normal · 1×'],['72h','Até 72h · 1,2×'],['48h','Até 48h · 1,3×'],['24h','Até 24h · 1,5×'],['same-day','Mesmo dia · 2×']]
 const criteria=['Pesquisa','Criatividade','Técnica','Revisões','Responsabilidade']
 function Field({label,value,onChange,multiline=false,type='text',numeric=false,normalize,inputMode,error,className,readOnly=false}:{label:string;value:string;onChange:(v:string)=>void;multiline?:boolean;type?:string;numeric?:boolean;normalize?:(v:string)=>string|null;inputMode?:'numeric'|'email'|'decimal'|'text';error?:string;className?:string;readOnly?:boolean}){

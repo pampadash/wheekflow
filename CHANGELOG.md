@@ -44,3 +44,5 @@
 - Entradas HTML de documentos legais, favicon adaptativo, SEO/OG e arquivos públicos, sem restrições de indexação no código.
 
 - Acabamento V11: assinatura ORÇAMENTOS, navbar/rodapé glass, transições compartilhadas e profundidade leve da marca; rolagem Lenis opcional.
+
+- Navegação jurídica compartilhada com fallback HTML, indicador morph, README editorial e verificação de artefatos do build.

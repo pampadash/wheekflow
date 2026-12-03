@@ -35,3 +35,5 @@ html[data-wf-route-motion=native] .workspace .page-content{animation:none}
 @media(prefers-reduced-motion:reduce){.wf-chrome.wf-nav-arrival{animation:none;clip-path:none}.wf-chrome .wf-nav-indicator,.wf-footer-inner nav a{transition:none}}
 @media(forced-colors:active){.wf-chrome.wf-nav nav,.wf-footer-inner{background:Canvas;backdrop-filter:none}.wf-chrome .wf-nav-links button[aria-current=page]{outline:1px solid currentColor;outline-offset:-2px}}
 @media print{.wf-legal-footer,.wf-chrome{display:none!important}}
+
+html.lenis.lenis-smooth[data-smooth=yes]{scroll-behavior:auto!important}.wf-chrome .brand:focus-visible{outline-offset:-2px}

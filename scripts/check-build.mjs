@@ -1,0 +1,19 @@
+import {readFile,stat} from 'node:fs/promises'
+import {resolve} from 'node:path'
+import {routes,siteOrigin} from './site-metadata.mjs'
+const origin=siteOrigin(process.env.WHEEKFLOW_SITE_ORIGIN)
+const root=resolve('dist')
+async function exists(path){const file=resolve(root,path.replace(/^\//,''));if(!(await stat(file)).isFile())throw Error('Arquivo ausente: '+path)}
+for(const path of routes){
+ const file=path+'index.html',html=await readFile(resolve(root,file.slice(1)),'utf8')
+ if(/noindex|nofollow|norobots/i.test(html))throw Error('Bloqueio de indexação: '+file)
+ if(path==='/'?!html.includes('id="root"'):!html.includes('id="conteudo"')||!html.includes('id="wf-legal-root"'))throw Error('Entrada incorreta: '+file)
+ for(const match of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g))await exists(match[1])
+ if(!html.includes('wheekflow-og-dark.png')||!html.includes('wheekflow-og-light.png'))throw Error('Metadados OG incompletos: '+file)
+ if(origin&&!html.includes('rel="canonical" href="'+origin+path+'"'))throw Error('Canonical divergente: '+file)
+}
+for(const name of ['favicon.svg','favicon-light.svg','favicon-dark.svg','wheekflow-og-light.png','wheekflow-og-dark.png','llms.txt','robots.txt','sitemap.xml'])await exists(name)
+const xml=await readFile(resolve(root,'sitemap.xml'),'utf8'),robots=await readFile(resolve(root,'robots.txt'),'utf8')
+if(origin){for(const path of routes)if(!xml.includes('<loc>'+origin+path+'</loc>'))throw Error('Sitemap incompleto');if(!robots.includes('Sitemap: '+origin+'/sitemap.xml'))throw Error('Robots incompleto')}else if(xml.includes('<loc>'))throw Error('Origem não configurada, sitemap deveria estar vazio')
+console.log('PASS: quatro entradas HTML, assets locais, OG, favicon, llms, robots e sitemap.')
+if(!origin)console.log('Publicação bloqueada até configurar a origem HTTPS real; build local válido.')

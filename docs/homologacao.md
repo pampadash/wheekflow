@@ -1,6 +1,6 @@
 # Homologação antes da publicação
 
-Status em 02/12/2026: 39 testes e build do head 43e5f89 aprovados pelo responsável; B13 (49 testes) e migração v3 ainda sem evidência de execução. Não confundir inspeção com execução.
+Status em 02/12/2026: 54/54 testes e build do head 68aba9d aprovados pelo responsável; B17/B18 ainda sem nova evidência integral; migração v3 ainda sem evidência de execução. Não confundir inspeção com execução.
 
 ## Testes de aceitação
 - Exportar backup fictício, fechar abas antigas e atualizar. Executar npm test e npm run build.
@@ -27,3 +27,6 @@ Status em 02/12/2026: 39 testes e build do head 43e5f89 aprovados pelo responsá
 Testar npm ci, 58 testes, build, dev e preview das quatro entradas; links em nova aba, favicon em tema do navegador, metadados e sitemap com origem de publicação, teclado e contraste, fades e 3D, morph/fallback, rolagem suave e movimento reduzido. Não publicar minutas sem revisão e aprovação.
 
 Validar PNGs de compartilhamento, resposta HTTP das três rotas, contraste real em estados interativos e ausência de regressão da impressão; configurar WHEEKFLOW_SITE_ORIGIN apenas com domínio confirmado.
+
+## B18
+Verificar assinatura ORÇAMENTOS, expansão da navbar, indicador e foco horizontal, rodapé flutuante, troca jurídica sem remontar navbar, histórico voltar/avançar e links diretos /?pagina=..., CTA hero→título e cliques consecutivos (incluindo WebKit fallback), profundidade de duas lâminas e Lenis opcional. Executar npm run validate e npm run preview; conferir artefatos MPA e dados fictícios. Consultar docs/pre-lancamento.md para gates.

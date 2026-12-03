@@ -37,5 +37,7 @@ jobs:
         run: npm test
       - name: TypeScript e build
         run: npm run build
+      - name: Verificar artefatos estáticos
+        run: npm run check:build
       - name: Auditar dependências
         run: npm audit --audit-level=high
