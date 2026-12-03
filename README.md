@@ -13,7 +13,7 @@
 
 O WHEEKFLOW é uma aplicação web para precificação e elaboração de orçamentos de design gráfico, web design e serviços correlatos. Combina uma experiência editorial responsiva com cálculo exato de valores, histórico de versões e emissão local de PDF.
 
-> **Estado (02/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 54/54 e build aprovado no commit `68aba9d`. B17 recebeu aceite visual qualitativo; B18 aprovado integralmente pelo responsável; B20 em homologação técnica e preparação da Cloudflare. CI efetiva, homologação integrada, PDF multipágina, fechamento jurídico, hospedagem e publicação pendentes.
+> **Estado (03/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 54/54 e build aprovado no commit `68aba9d`. B17 recebeu aceite visual qualitativo; B18 aprovado integralmente pelo responsável; B20 em homologação técnica e preparação da Cloudflare. CI efetiva, homologação integrada, PDF multipágina, fechamento jurídico, hospedagem e publicação pendentes.
 
 ## O que você pode fazer
 
@@ -106,4 +106,4 @@ O comando `npm run check:release` é um gate técnico adicional: exige a origem 
 [Inventário de licenças](docs/dependencias.md) · [Alternativas gratuitas de hospedagem](docs/hospedagem.md). O build gera `third-party-notices.txt` com avisos dos pacotes instalados. `npm run validate` também testa as respostas HTTP do preview local, sem publicar o site.
 
 ## Licença e contato
-Código próprio sob [licença proprietária](LICENSE); as dependências e fontes mantêm suas licenças. A publicação gratuita está em preparação para Cloudflare Workers Static Assets Free. Canal público de contato: yanveloso1611@gmail.com. Nenhum deploy autorizado até o fechamento dos gates.
+Código próprio sob [licença proprietária](LICENSE); as dependências e fontes mantêm suas licenças. A publicação gratuita está em preparação para Cloudflare Workers Static Assets Free. Contato público: [yanveloso1611@gmail.com](mailto:yanveloso1611@gmail.com) · +55 (91) 9 8074-2854. O repositório permanecerá privado até depois do deploy autorizado e da revisão de exposição pública. A futura visibilidade pública não equivale a código aberto; são respeitadas as permissões de visualização e fork do GitHub. Não há autorização de deploy ou de mudança de visibilidade nesta etapa. Consulte [revisão prévia à abertura do repositório](docs/publicacao-repositorio.md).

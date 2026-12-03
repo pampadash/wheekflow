@@ -13,7 +13,7 @@ Data: 03/12/2026. Estado: desenvolvimento, PR #2 aberto. Nenhuma autorização d
 | Jurídico | Minutas não vigentes. Responsável e canal público definidos; minutas atualizadas para Cloudflare. Confirmar logs, retenção, transferências, revisão e vigência. |
 | Hospedagem/SEO | Cloudflare Workers Static Assets Free escolhido; confirmar conta, subdomínio e origem HTTPS; validar robots/sitemap/OG/canonical, rotas e ausência de custos. |
 | CI | Execução 47015260012 no SHA 74edc5f consta skipped; confirmar franquia e orçamento antes de ativar. Exigir execução verde real no SHA exato. |
-| Release | Licença proprietária aprovada; confirmar versão inicial, integração e tag após todos os gates e autorização. |
+| Release | Licença proprietária aprovada; confirmar versão inicial, integração e tag após todos os gates e autorização. Repositório público somente depois do deploy, revisão e autorização específica. |
 
 ## Sequência curta
 
@@ -30,3 +30,5 @@ Antes do deploy, com origem real configurada e minutas revisadas, execute npm ru
 B19: validate inclui smoke HTTP do preview, avisos de terceiros gerados no build. Revisar docs/dependencias.md e docs/hospedagem.md. Cloudflare Workers Static Assets Free aprovado em B20; sem autorização de deploy. Não publicar minutas.
 
 B20: configuração estática e cabeçalhos preparados, licença proprietária registrada e minutas atualizadas. Confirmar origem HTTPS na conta Cloudflare, sem criar deployment, verificar condições efetivas de privacidade, executar suíte esperada 65, build, smoke, auditoria e CI. Depois da aprovação jurídica e técnica, solicitar autorização separada para merge/tag/deploy.
+
+Após o deploy autorizado e homologação pública, revisar [exposição do repositório](publicacao-repositorio.md) antes de alterar visibilidade. Não confundir acesso ao código com licença aberta. Canal público de e-mail e telefone confirmados pelo responsável; minutas seguem não vigentes até revisão final.

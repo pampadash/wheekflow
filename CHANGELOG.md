@@ -50,3 +50,5 @@
 - Homologação B19: aceite visual, inventário de dependências, avisos de terceiros e smoke HTTP do build.
 
 - B20: configuração Cloudflare apenas assets, cabeçalhos de segurança, licença proprietária e minutas jurídicas atualizadas com contato autorizado.
+
+- B20 complemento: canais públicos de e-mail e telefone, licença proprietária com ressalvas GitHub e checklist para abertura do repositório após deploy.
