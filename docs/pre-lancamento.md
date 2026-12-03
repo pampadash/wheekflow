@@ -1,6 +1,6 @@
 # Pré-lançamento — WHEEKFLOW
 
-Data: 03/12/2026. Estado: desenvolvimento, PR #2 aberto. Nenhuma autorização de merge, tag, release ou deploy.
+Data: 03/12/2026. Estado: candidato 1.0.0 em preparação, PR #2 aberto. Nenhuma autorização de merge, tag, release ou deploy.
 
 | Gate | Estado / evidência |
 | --- | --- |
@@ -10,9 +10,9 @@ Data: 03/12/2026. Estado: desenvolvimento, PR #2 aberto. Nenhuma autorização d
 | Segurança | npm audit zero reportado e 24 avisos de terceiros sem pendências em d66a42e; repetir na versão final. Revisar CSP/cabeçalhos conforme host. |
 | Acessibilidade | Seis pares de contraste B17 aprovados matematicamente; teclado, foco, estados, redução e contraste real ainda pendentes. |
 | PDF e dados | Testes dev de PDF e migração V3/concorrência aprovados por relato no 8651301; PDFs não anexados para inspeção independente. |
-| Jurídico | Minutas não vigentes. Responsável e canal público definidos; minutas atualizadas para Cloudflare. Confirmar logs, retenção, transferências, revisão e vigência. |
+| Jurídico | Condições gerais aprovadas B26; minutas não vigentes. Confirmar configurações, retenção e transferência internacional antes da publicação. |
 | Hospedagem/SEO | Origem planejada validada localmente; confirmar Workers Free em Billing/Subscriptions. Validar entrega real após deploy autorizado. |
-| CI | CI #20 tentativa 2: success no SHA 8ca0185, logs confirmados. Revalidar após revisão jurídica e candidato de release. |
+| CI | CI #20 success com logs confirmados no 8ca0185; #21 success no 9d5c262. Revalidar candidato final. |
 | Release | Licença proprietária aprovada; confirmar versão inicial, integração e tag após todos os gates e autorização. Repositório público somente depois do deploy, revisão e autorização específica. |
 
 ## Sequência curta
@@ -55,3 +55,6 @@ Responsável confirmou aprovação dos testes de armazenamento e geração de PD
 ## B25 — CI efetiva e revisão jurídica (03/12/2026)
 CI WHEEKFLOW #20, run 47172219648, tentativa 2, job 144493323027, head 8ca018530aa87e8889f51dbd41cfa47a781dd7d9, concluída 03/12/2026 15:25:45 BRT, success; 25s totais/19s job (captura e API). Logs: 67/67 testes, build Vite 2,84s, 24 avisos/0 pendências, check:build PASS, HTTP quatro entradas/assets/404 PASS, npm audit 0 vulnerabilidades reportadas, origem planejada definida no ambiente CI. Nenhuma etapa skipped. Não equivale a homologação Cloudflare ou jurídica.
 Responsável solicitou prosseguir. Revisão textual das três minutas, ainda não vigentes: explicitar gratuidade, ausência de transação, condições comerciais e CDC art. 40 quando aplicável; diferenciar dados locais do tratamento técnico do provedor e suporte. Proposta de bases legais: execução de serviço/procedimentos solicitados quando aplicável, legítimo interesse condicionado à necessidade/balanceamento para segurança e suporte, obrigação legal quando exigida; não usar consentimento genérico. Conservação de suporte proposta pelo tempo necessário à resolução e cumprimento de obrigações/exercício regular de direitos; eliminar ou anonimizar quando cessar fundamento, sem inventar período de logs da Cloudflare. DPA público incorpora salvaguardas contratuais, mas não comprova por si só mecanismo válido de transferência internacional conforme LGPD arts. 33–36 e Res. ANPD 19/2024. Verificar aplicação concreta, papéis e mecanismos, configurações técnicas e retenção, inclusive cookies, antes da vigência. Fontes https://www.cloudflare.com/cloudflare-customer-dpa/ ; https://www.cloudflare.com/trust-hub/brazil-lgpd/ ; https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados ; LGPD. Aprovação do responsável e confirmação do plano Cloudflare continuam pendentes. Não afirmar conformidade integral nem remover gate. Nenhuma mudança de versão, merge, tag, release, deploy ou visibilidade; CI anterior verde no SHA 8ca0185, novo commit precisa nova CI.
+
+## B26 — Preparação da versão 1.0.0 (03/12/2026)
+Responsável aprovou condições B25: gratuidade, sem publicidade/analytics/autenticação, retenção de suporte limitada à finalidade/obrigações legais, vigência jurídica na publicação autorizada, versão inicial 1.0.0 com tag anotada e release, Cloudflare Free exclusivamente estática. Autorizou preparação sem merge/deploy. CI #21 run 47174223321 no SHA 9d5c262d0b71000210bb3fe46732468e9dc63956 conferida pela API, success. Sincronizados package.json, lockfile (somente versão raiz), JSON-LD de origem e rodapé derivado do pacote, sem alterar dependências. Textos legais registram aceite das condições gerais e retenção aprovada; mantidos marcadores de não vigência até verificação das configurações do provedor, mecanismo de transferência internacional aplicável e autorização de publicação. Não certificar conformidade. README/CHANGELOG/docs atualizados; notas candidatas, teste de sincronização, 68 testes esperados. Versão em branch de desenvolvimento, ainda não release publicada, sem tag. Nova CI necessária; plano efetivo Cloudflare ainda não confirmado. Próximo conferir Billing/Subscriptions e configurações, fechar revisão jurídica, verificar CI do SHA final, obter autorização específica merge/tag/release/deploy; repositório privado até homologação pública e revisão de exposição.

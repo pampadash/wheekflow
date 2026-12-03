@@ -2,7 +2,7 @@
 
 > Ferramenta web de precificação e orçamentos profissionais, com foco em design, serviços criativos e trabalhos correlatos.
 
-O WHEEKFLOW calcula valor da hora, preço-base, complexidade, urgência, extras e ajustes comerciais. Permite criar orçamentos, revisões, modelos e PDFs, sem conta ou banco remoto de orçamentos. O IndexedDB guarda registros no navegador; a lixeira permite recuperação conforme os limites ativos. O backup JSON não é criptografado. A versão atual está em desenvolvimento, sem garantia de uso offline e sem consulta cadastral externa. Dados dos usuários não integram o conteúdo público do site.
+O WHEEKFLOW calcula valor da hora, preço-base, complexidade, urgência, extras e ajustes comerciais. Permite criar orçamentos, revisões, modelos e PDFs, sem conta ou banco remoto de orçamentos. O IndexedDB guarda registros no navegador; a lixeira permite recuperação conforme os limites ativos. O backup JSON não é criptografado. A versão 1.0.0 está em preparação para publicação, sem garantia de uso offline e sem consulta cadastral externa. Dados dos usuários não integram o conteúdo público do site.
 
 ## Documentos públicos
 

@@ -1,6 +1,6 @@
 # Histórico de mudanças
 
-## [Não lançado]
+## [1.0.0 — candidato, não lançado]
 - Estrutura inicial React/TypeScript/Vite e símbolo oficial.
 - Núcleo de precificação e cálculo comercial com testes unitários.
 - Contrato de geração do documento personalizado e registro de continuidade.
@@ -62,3 +62,5 @@
 - B24: registra aceite dos testes de navegador, orçamento bloqueante GitHub e validação SEO com origem planejada na CI.
 
 - B25: registra CI efetiva aprovada e revisão das minutas jurídicas, sem declarar vigência.
+
+- B26: sincroniza a versão candidata, registra condições gerais aprovadas e prepara notas de release; publicação ainda bloqueada.
