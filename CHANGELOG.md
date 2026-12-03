@@ -60,3 +60,5 @@
 - B23: registra homologação local com origem de produção e adiciona fixtures dev para inspeção de PDF real, sem modificar o motor.
 
 - B24: registra aceite dos testes de navegador, orçamento bloqueante GitHub e validação SEO com origem planejada na CI.
+
+- B25: registra CI efetiva aprovada e revisão das minutas jurídicas, sem declarar vigência.

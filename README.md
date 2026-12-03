@@ -13,7 +13,7 @@
 
 O WHEEKFLOW é uma aplicação web para precificação e elaboração de orçamentos de design gráfico, web design e serviços correlatos. Combina uma experiência editorial responsiva com cálculo exato de valores, histórico de versões e emissão local de PDF.
 
-> **Estado (03/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 67/67, build com origem de produção e HTTP preview aprovados no commit `d66a42e`; 24 avisos de terceiros, zero pendências. B17 recebeu aceite visual qualitativo; B18 aprovado integralmente pelo responsável; B24 registra aceite dos testes dev de PDF e armazenamento e verificação do orçamento GitHub. CI efetiva, revisão jurídica, confirmação do plano Cloudflare e publicação pendentes.
+> **Estado (03/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 67/67, build com origem de produção e HTTP preview aprovados no commit `d66a42e`; 24 avisos de terceiros, zero pendências. B17 recebeu aceite visual qualitativo; B18 aprovado integralmente pelo responsável; B24 registra aceite dos testes dev de PDF e armazenamento e verificação do orçamento GitHub. CI efetiva aprovada no 8ca0185 (B25); revisão jurídica, confirmação do plano Cloudflare e publicação pendentes. Nova CI necessária para o candidato final.
 
 ## O que você pode fazer
 
@@ -111,3 +111,5 @@ Código próprio sob [licença proprietária](LICENSE); as dependências e fonte
 Origem planejada: `https://wheekflow.pampadash.workers.dev` (ainda não publicada). Avisos complementares versionados em `third-party/`, com proveniência e integridade vinculadas ao lockfile. Não constituem licença do código próprio.
 
 Homologação de PDF real: `/tests/browser/pdf.html` no dev gera dois documentos fictícios pelo mesmo motor da aplicação, sem gravar dados no IndexedDB. Conferir arquivos baixados, não apenas a prévia de impressão.
+
+CI validada: [execução #20](https://github.com/pampadash/wheekflow/actions/runs/47172219648), 67 testes e build com origem, 24 avisos sem pendências.
