@@ -16,3 +16,9 @@ Status em 02/12/2026: 39 testes e build do head 43e5f89 aprovados pelo responsá
 - Aprovar o refinamento visual completo baseado no CRONOSSOM (hero animada, transições, claro/escuro, responsividade, contraste e movimento reduzido).
 - CI verde no SHA exato, homologação integrada, dependências/licenças, segurança, SEO e documentação.
 - Autorização separada de merge, versão/tag/release e deploy.
+
+## Hero reconstruída — B16
+- Abrir em janela comum (sem F11), 100% de zoom, nos dois temas. Rolar lentamente e rapidamente, inclusive para cima: quatro capítulos, rotação da marca, trilhos de cálculo e fluxo de emissão. Repetir em tela cheia e redimensionar durante a narrativa.
+- Verificar viewport de 1280×540, 1280×600, 1280×719, 1440×900 e 390×844 (dimensões CSS, não resolução física). A animação não deve ser desativada por dimensão. Texto, botões, símbolo e rodapé devem permanecer legíveis e sem colisão no estado estável de cada ato. Conferir foco e acesso a todos os CTAs.
+- Testar Explorar a experiência, Ir ao espaço de trabalho, voltar ao Início, preferência de movimento reduzido e opt-in nesta sessão; observar ausência de loop de animação após repouso.
+- A representação de composição é decorativa, não gráfico de valores reais. Conferir fidelidade ao movimento de referência V11 e aprovar a direção de arte antes do deploy.
