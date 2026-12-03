@@ -42,3 +42,5 @@
 - Refinamento visual, tipografia local Inter/Anton, profundidade da marca, navegação morph, fades adaptativos, controle de rolagem e créditos.
 
 - Entradas HTML de documentos legais, favicon adaptativo, SEO/OG e arquivos públicos, sem restrições de indexação no código.
+
+- Acabamento V11: assinatura ORÇAMENTOS, navbar/rodapé glass, transições compartilhadas e profundidade leve da marca; rolagem Lenis opcional.

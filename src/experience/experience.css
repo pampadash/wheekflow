@@ -67,10 +67,6 @@ body,button,input,select,textarea{font-family:"Inter Variable",Inter,"Segoe UI",
 .wf-inner-main{padding-top:calc(var(--wf-nav-bottom,80px) + 30px);scroll-margin-top:calc(var(--wf-nav-bottom) + 20px)}.wf-page-heading{margin-bottom:18px}.wf-page-heading h1{font-size:clamp(30px,4vw,48px);line-height:1.15}.wf-page-heading p{margin:7px 0}.wf-inner-main .page-content{margin-top:16px}
 .wf-inner-main .split-workspace{margin-top:16px;height:max(300px,calc(100dvh - var(--wf-nav-bottom) - 200px))}
 .split-workspace>.editor-scroll,.split-workspace>.summary-panel{--fade-top:0px;--fade-bottom:0px;scroll-padding-block:25px;padding-block:6px 15px;mask-image:linear-gradient(to bottom,transparent 0,#000 var(--fade-top),#000 calc(100% - var(--fade-bottom)),transparent 100%)}.split-workspace>[data-fade-top=true]{--fade-top:22px}.split-workspace>[data-fade-bottom=true]{--fade-bottom:22px}.split-workspace>:has(:focus-visible),.split-workspace>:focus-visible{mask-image:none}
-.wf-mark-turn{position:relative;transform-style:preserve-3d}.wf-mark-turn img{position:absolute;inset:0;backface-visibility:visible}.wf-mark-turn img.wf-mark-slice{filter:brightness(.35);opacity:.86}.wf-mark-turn img.wf-mark-front,.wf-mark-turn img.wf-mark-back{backface-visibility:hidden}.wf-mark-turn img.wf-mark-back{filter:brightness(.8)}
-:root[data-theme=dark] .wf-mark-turn img.wf-mark-slice{filter:invert(1) brightness(.43)}:root[data-theme=dark] .wf-mark-turn img.wf-mark-back{filter:invert(1) brightness(.88)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wf-mark-turn img.wf-mark-slice{filter:invert(1) brightness(.43)}:root:not([data-theme=light]) .wf-mark-turn img.wf-mark-back{filter:invert(1) brightness(.88)}}
-.wf-story[data-reduced=true] .wf-mark-slice,.wf-story[data-reduced=true] .wf-mark-back{display:none}.wf-story[data-reduced=true] .wf-mark-front{transform:none!important}
 .wf-chapter h1,.wf-chapter h2{letter-spacing:-.045em;line-height:1.1}.wf-chapter p{line-height:1.55}.wf-hero-actions{margin-top:7px}.wf-stage-footer button{font-weight:550}
 .workspace :is(input,select,textarea),.workspace .choice-trigger,.workspace button:not(.primary),.wf-theme select,.wf-smooth-toggle{border-color:var(--control-line)}.workspace .danger{color:var(--error-ink);border-color:var(--error-ink)}.workspace .field-error{color:var(--error-ink)}button.primary{border-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .floating-dialog{background:var(--glass);backdrop-filter:blur(18px);border-color:var(--control-line)}
@@ -85,3 +81,13 @@ body,button,input,select,textarea{font-family:"Inter Variable",Inter,"Segoe UI",
 
 /* Mantém a área clicável e a leitura em janelas estreitas. */
 .wf-nav-links:has(:focus-visible){scroll-snap-type:none}.wf-nav .wf-theme select{min-height:38px}.wf-stage-footer button:focus-visible{outline-offset:0}.wf-footer-credit strong{font-size:12px}.wf-inner-main .wf-page-heading{position:relative;z-index:0}
+
+/* V11: face oficial e duas lâminas mascaradas, sem espelhamento artificial. */
+.wf-story{--wf-edge:rgba(66,70,78,.58);--wf-edge-far:rgba(118,121,126,.36)}:root[data-theme=dark] .wf-story{--wf-edge:rgba(110,122,138,.66);--wf-edge-far:rgba(71,82,96,.42)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wf-story{--wf-edge:rgba(110,122,138,.66);--wf-edge-far:rgba(71,82,96,.42)}}
+.wf-mark-turn{position:relative;transform-style:preserve-3d}.wf-mark-turn img.wf-mark-front{position:relative;z-index:1;backface-visibility:visible;filter:brightness(0) drop-shadow(0 9px 10px #0000001f)}
+:root[data-theme=dark] .wf-mark-turn img.wf-mark-front{filter:brightness(0) invert(1) drop-shadow(0 9px 11px #00000026)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wf-mark-turn img.wf-mark-front{filter:brightness(0) invert(1) drop-shadow(0 9px 11px #00000026)}}
+@supports(mask-image:url('/wheekflow.svg')){.wf-mark-turn::before,.wf-mark-turn::after{content:'';position:absolute;inset:0;pointer-events:none;mask:url('/wheekflow.svg') center/contain no-repeat;backface-visibility:visible}.wf-mark-turn::before{background:var(--wf-edge-far);transform:translate3d(2.5px,1.8px,-10px)}.wf-mark-turn::after{background:var(--wf-edge);transform:translate3d(1.2px,1px,-5px)}}
+.wf-mark-arrival{animation:wf-mark-v11-arrive .94s cubic-bezier(.2,.73,.21,1) both}@keyframes wf-mark-v11-arrive{from{opacity:0;translate:0 23px;filter:blur(7px)}to{opacity:1;translate:none;filter:blur(0)}}
+.wf-story[data-reduced=true] .wf-mark-turn::before,.wf-story[data-reduced=true] .wf-mark-turn::after{display:none}
