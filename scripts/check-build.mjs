@@ -4,6 +4,7 @@ import {routes,siteOrigin} from './site-metadata.mjs'
 const origin=siteOrigin(process.env.WHEEKFLOW_SITE_ORIGIN)
 const root=resolve('dist'),release=process.argv.includes('--release')
 const {version}=JSON.parse(await readFile('package.json','utf8'))
+if(release&&origin&&(!new URL(origin).hostname.endsWith('.statichost.eu')))throw Error('Publicação bloqueada: confirme a origem statichost.eu selecionada.')
 if(release&&!origin)throw Error('Publicação bloqueada: defina WHEEKFLOW_SITE_ORIGIN com a origem HTTPS confirmada.')
 async function exists(path){const file=resolve(root,path.replace(/^\//,''));if(!(await stat(file)).isFile())throw Error('Arquivo ausente: '+path)}
 for(const path of routes){
@@ -19,10 +20,8 @@ for(const path of routes){
 }
 for(const name of ['favicon.svg','favicon-light.svg','favicon-dark.svg','wheekflow-og-light.png','wheekflow-og-dark.png','llms.txt','robots.txt','sitemap.xml','third-party-notices.txt'])await exists(name)
 const notices=await readFile(resolve(root,'third-party-notices.txt'),'utf8');if(!notices.includes('WHEEKFLOW — Avisos de terceiros'))throw Error('Avisos de terceiros inválidos');if(release&&notices.includes('[REVISÃO PENDENTE:'))throw Error('Publicação bloqueada: revisar avisos de licenças de terceiros.')
-const cf=JSON.parse(await readFile('wrangler.jsonc','utf8'));if(cf.main||cf.assets?.binding||cf.assets?.run_worker_first||cf.assets?.directory!=='./dist'||cf.assets?.html_handling!=='auto-trailing-slash'||cf.assets?.not_found_handling!=='none')throw Error('Configuração Cloudflare deve servir apenas assets MPA.')
-// Evita habilitar coleta opcional de telemetria de Workers no projeto estático.
-if(cf.observability?.enabled!==false||cf.logpush)throw Error('Observabilidade opcional deve permanecer desativada.')
-await exists('_headers');const headers=await readFile(resolve(root,'_headers'),'utf8');for(const key of ['X-Content-Type-Options: nosniff','Referrer-Policy: strict-origin-when-cross-origin','X-Frame-Options: DENY','frame-ancestors \'none\''])if(!headers.includes(key))throw Error('Cabeçalho ausente: '+key)
+// Upload ZIP estático: não depende de Wrangler, scripts de servidor ou fallback SPA.
+await exists('_headers');const headers=await readFile(resolve(root,'_headers'),'utf8');if(!headers.startsWith('*\n'))throw Error('Cabeçalhos globais devem usar * no statichost.eu.');for(const key of ['X-Content-Type-Options: nosniff','Referrer-Policy: strict-origin-when-cross-origin','X-Frame-Options: DENY','frame-ancestors \'none\''])if(!headers.includes(key))throw Error('Cabeçalho ausente: '+key)
 const xml=await readFile(resolve(root,'sitemap.xml'),'utf8'),robots=await readFile(resolve(root,'robots.txt'),'utf8')
 if(origin){for(const path of routes)if(!xml.includes('<loc>'+origin+path+'</loc>'))throw Error('Sitemap incompleto');if(!robots.includes('Sitemap: '+origin+'/sitemap.xml'))throw Error('Robots incompleto')}else if(xml.includes('<loc>'))throw Error('Origem não configurada, sitemap deveria estar vazio')
 if(release)console.log('PASS: gate técnico de origem e minutas; não substitui autorização, revisão jurídica ou CI.')

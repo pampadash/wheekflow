@@ -1,3 +1,11 @@
+# Avaliação de privacidade — statichost.eu (B29)
+
+03/12/2026. Provedor sueco Variable Object Assignment. Hospeda apenas arquivos públicos; IP para entrega de conteúdo, segundo política sem armazenar dados pessoais de visitantes, tratamento UE/EEE, estatísticas anônimas, logs não pessoais até sete dias conforme FAQ. DPA publicado identifica papéis controlador/operador, IP, Hetzner na Alemanha e BunnyWay na Eslovênia; restringe fluxos fora do EEE nas condições do instrumento. A cláusula 4.1 estabelece vigência na última assinatura, não presumir formalização. Verificar no cadastro. Adequação UE/EEE abrangido: Resolução CD/ANPD 32/2026, art. 33 I LGPD. Não dispensa obrigações de segurança/transparência/base legal e não cobre automaticamente suporte via e-mail/telefone. Não habilitar CDN mundial/analytics adicionais; verificar cookies e headers na publicação. Sem certificação integral.
+
+Fontes: https://www.statichost.eu/privacy/ ; https://www.statichost.eu/faq/ ; https://www.statichost.eu/dpa/ ; https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados .
+
+## Histórico: avaliação Cloudflare (provedor não selecionado)
+
 # Avaliação de privacidade da hospedagem — B27
 
 Data: 03/12/2026. Escopo: Workers Static Assets Free, aplicação local-first sem Worker script, autenticação, API, publicidade, analytics ou dados de orçamentos enviados pela aplicação.

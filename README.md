@@ -13,7 +13,7 @@
 
 O WHEEKFLOW é uma aplicação web para precificação e elaboração de orçamentos de design gráfico, web design e serviços correlatos. Combina uma experiência editorial responsiva com cálculo exato de valores, histórico de versões e emissão local de PDF.
 
-> **Estado (03/12/2026):** candidato 1.0.0 não lançado. CI do candidato 11ad48a aprovada; Workers Free confirmado em B27. Condições gerais aprovadas. Avaliação da hospedagem em [privacidade-hospedagem.md](docs/privacidade-hospedagem.md); vigência jurídica e CI do último ajuste pendentes. Sem autorização de merge, tag ou deploy.
+> **Estado (03/12/2026):** candidato 1.0.0 não lançado. CI B27 aprovada. Migração para statichost.eu Hobby autorizada, sem deploy; condições de custo zero, origem definitiva e revisão jurídica ainda pendentes.
 
 ## O que você pode fazer
 
@@ -108,8 +108,10 @@ O comando `npm run check:release` é um gate técnico adicional: exige a origem 
 ## Licença e contato
 Código próprio sob [licença proprietária](LICENSE); as dependências e fontes mantêm suas licenças. A publicação gratuita está em preparação para Cloudflare Workers Static Assets Free. Contato público: [yanveloso1611@gmail.com](mailto:yanveloso1611@gmail.com) · +55 (91) 9 8074-2854. O repositório permanecerá privado até depois do deploy autorizado e da revisão de exposição pública. A futura visibilidade pública não equivale a código aberto; são respeitadas as permissões de visualização e fork do GitHub. Não há autorização de deploy ou de mudança de visibilidade nesta etapa. Consulte [revisão prévia à abertura do repositório](docs/publicacao-repositorio.md).
 
-Origem planejada: `https://wheekflow.pampadash.workers.dev` (ainda não publicada). Avisos complementares versionados em `third-party/`, com proveniência e integridade vinculadas ao lockfile. Não constituem licença do código próprio.
+Origem pretendida: `https://wheekflow.statichost.eu` (disponibilidade ainda não confirmada). Avisos complementares versionados em `third-party/`, com proveniência e integridade vinculadas ao lockfile. Não constituem licença do código próprio.
 
 Homologação de PDF real: `/tests/browser/pdf.html` no dev gera dois documentos fictícios pelo mesmo motor da aplicação, sem gravar dados no IndexedDB. Conferir arquivos baixados, não apenas a prévia de impressão.
 
 CI validada: [execução #20](https://github.com/pampadash/wheekflow/actions/runs/47172219648), 67 testes e build com origem, 24 avisos sem pendências.
+
+**Hospedagem atual planejada:** statichost.eu Hobby, upload ZIP manual do conteúdo de `dist`, sem integração Git. Cloudflare anterior é apenas referência histórica. [Roteiro](docs/hospedagem.md).

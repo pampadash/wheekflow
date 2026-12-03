@@ -66,3 +66,5 @@
 - B26: sincroniza a versão candidata, registra condições gerais aprovadas e prepara notas de release; publicação ainda bloqueada.
 
 - B27: confirma Cloudflare Free, desativa observabilidade opcional, documenta fluxos de privacidade e registra CI do candidato 1.0.0.
+
+- B29: adapta preparação estática, cabeçalhos, CI e minutas para statichost.eu, sem deploy.
