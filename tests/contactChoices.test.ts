@@ -1,0 +1,6 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {emailDomains,emailLocalEdit,emailDomainEdit,splitEmail,emailValid,dddOptions} from '../src/quotes/validation.ts'
+test('listas pesquisáveis: 67 DDDs e domínios principais sem duplicação',()=>{assert.equal(dddOptions.length,67);assert.equal(new Set(emailDomains).size,emailDomains.length);for(const d of ['gmail.com','hotmail.com','outlook.com'])assert.ok(emailDomains.includes(d))})
+test('parte local admite caracteres convencionais, bloqueia arroba, espaços e excesso',()=>{assert.equal(emailLocalEdit('nome.sobrenome+tag'),'nome.sobrenome+tag');for(const s of ['a@b','a b','á','a'.repeat(65)])assert.equal(emailLocalEdit(s),null);assert.ok(!emailValid('a..b@example.org'))})
+test('domínio personalizado não exige .com, mantém arroba separada e valida sintaxe completa',()=>{assert.equal(emailDomainEdit('EXAMPLE.ORG'),'example.org');assert.equal(emailDomainEdit('@example.org'),null);assert.deepEqual(splitEmail('nome@example.org'),{local:'nome',domain:'example.org'});for(const d of ['example.org','example.me','example.net.br'])assert.ok(emailValid('nome@'+d));assert.ok(!emailValid('nome@'));assert.ok(!emailValid('nome@-example.org'))})

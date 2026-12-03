@@ -1,0 +1,17 @@
+{
+  "name": "wheekflow",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "observability": {
+    "enabled": false
+  },
+  "build": {
+    "command": "WHEEKFLOW_SITE_ORIGIN=https://wheekflow.eurobase.dev npm run build && WHEEKFLOW_SITE_ORIGIN=https://wheekflow.eurobase.dev npm run check:release"
+  }
+}
