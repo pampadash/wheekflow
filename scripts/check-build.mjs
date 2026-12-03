@@ -2,10 +2,12 @@ import {readFile,stat} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import {routes,siteOrigin} from './site-metadata.mjs'
 const origin=siteOrigin(process.env.WHEEKFLOW_SITE_ORIGIN)
-const root=resolve('dist')
+const root=resolve('dist'),release=process.argv.includes('--release')
+if(release&&!origin)throw Error('Publicação bloqueada: defina WHEEKFLOW_SITE_ORIGIN com a origem HTTPS confirmada.')
 async function exists(path){const file=resolve(root,path.replace(/^\//,''));if(!(await stat(file)).isFile())throw Error('Arquivo ausente: '+path)}
 for(const path of routes){
  const file=path+'index.html',html=await readFile(resolve(root,file.slice(1)),'utf8')
+ if(release&&path!=='/'&&(/Minuta de desenvolvimento|Não vigente/i.test(html)))throw Error('Publicação bloqueada: minuta jurídica não vigente em '+file)
  if(/noindex|nofollow|norobots/i.test(html))throw Error('Bloqueio de indexação: '+file)
  if(path==='/'?!html.includes('id="root"'):!html.includes('id="conteudo"')||!html.includes('id="wf-legal-root"'))throw Error('Entrada incorreta: '+file)
  for(const match of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g))await exists(match[1])
@@ -15,5 +17,6 @@ for(const path of routes){
 for(const name of ['favicon.svg','favicon-light.svg','favicon-dark.svg','wheekflow-og-light.png','wheekflow-og-dark.png','llms.txt','robots.txt','sitemap.xml'])await exists(name)
 const xml=await readFile(resolve(root,'sitemap.xml'),'utf8'),robots=await readFile(resolve(root,'robots.txt'),'utf8')
 if(origin){for(const path of routes)if(!xml.includes('<loc>'+origin+path+'</loc>'))throw Error('Sitemap incompleto');if(!robots.includes('Sitemap: '+origin+'/sitemap.xml'))throw Error('Robots incompleto')}else if(xml.includes('<loc>'))throw Error('Origem não configurada, sitemap deveria estar vazio')
+if(release)console.log('PASS: gate técnico de origem e minutas; não substitui autorização, revisão jurídica ou CI.')
 console.log('PASS: quatro entradas HTML, assets locais, OG, favicon, llms, robots e sitemap.')
 if(!origin)console.log('Publicação bloqueada até configurar a origem HTTPS real; build local válido.')

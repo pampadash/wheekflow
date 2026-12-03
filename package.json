@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "check:build": "node scripts/check-build.mjs",
-    "validate": "npm test && npm run build && npm run check:build"
+    "validate": "npm test && npm run build && npm run check:build",
+    "check:release": "node scripts/check-build.mjs --release"
   },
   "dependencies": {
     "react": "^19.0.0",

@@ -24,3 +24,5 @@ Data: 02/12/2026. Estado: desenvolvimento, PR #2 aberto. Nenhuma autorização d
 5. Revisar PR, autorizar merge e versão; publicar somente mediante autorização específica e conferir site público.
 
 Não usar dados reais durante a homologação. Não confundir build local com deploy nem inspeção com teste executado.
+
+Antes do deploy, com origem real configurada e minutas revisadas, execute npm run check:release. O gate recusa ausência de origem ou marcadores de minuta. Não substitui aprovação legal, CI ou autorização de publicação.

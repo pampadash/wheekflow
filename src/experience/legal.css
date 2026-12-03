@@ -22,3 +22,5 @@ html[data-legal-enhanced=true] .wf-legal-fallback{display:none}
 @media(max-width:420px){.legal-document .legal-reading{width:calc(100% - 28px)}.legal-document .legal-doc-nav a{font-size:.72rem;padding:8px 3px;min-height:52px}}
 @media(prefers-reduced-motion:reduce){.legal-document .legal-doc-nav::before{transition:none!important}}
 @media(forced-colors:active){.legal-document .legal-doc-nav [aria-current=page]{border:2px solid currentColor}}
+
+html[data-legal-enhanced=true] .legal-doc-nav a[aria-current=page]{background:transparent}

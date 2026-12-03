@@ -99,3 +99,5 @@ O build MPA deve servir as quatro entradas HTML diretamente. Configure `WHEEKFLO
 ---
 
 <div align="center"><strong>WHEEKFLOW · ORÇAMENTOS</strong><br />Do valor à proposta.</div>
+
+O comando `npm run check:release` é um gate técnico adicional: exige a origem HTTPS e rejeita minutas marcadas como não vigentes. Não dispara deploy.

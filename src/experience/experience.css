@@ -89,5 +89,10 @@ body,button,input,select,textarea{font-family:"Inter Variable",Inter,"Segoe UI",
 :root[data-theme=dark] .wf-mark-turn img.wf-mark-front{filter:brightness(0) invert(1) drop-shadow(0 9px 11px #00000026)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wf-mark-turn img.wf-mark-front{filter:brightness(0) invert(1) drop-shadow(0 9px 11px #00000026)}}
 @supports(mask-image:url('/wheekflow.svg')){.wf-mark-turn::before,.wf-mark-turn::after{content:'';position:absolute;inset:0;pointer-events:none;mask:url('/wheekflow.svg') center/contain no-repeat;backface-visibility:visible}.wf-mark-turn::before{background:var(--wf-edge-far);transform:translate3d(2.5px,1.8px,-10px)}.wf-mark-turn::after{background:var(--wf-edge);transform:translate3d(1.2px,1px,-5px)}}
-.wf-mark-arrival{animation:wf-mark-v11-arrive .94s cubic-bezier(.2,.73,.21,1) both}@keyframes wf-mark-v11-arrive{from{opacity:0;translate:0 23px;filter:blur(7px)}to{opacity:1;translate:none;filter:blur(0)}}
+.wf-mark-arrival{animation:wf-mark-v11-arrive .94s cubic-bezier(.2,.73,.21,1) both}@keyframes wf-mark-v11-arrive{from{opacity:0;translate:0 23px;filter:blur(7px)}to{opacity:1;translate:none;filter:none}}
 .wf-story[data-reduced=true] .wf-mark-turn::before,.wf-story[data-reduced=true] .wf-mark-turn::after{display:none}
+
+/* Ao concluir a chegada, não achatar o contexto 3D da marca com filter. */
+@media(prefers-reduced-motion:no-preference){.wf-story[data-reduced=false] .wf-mark-arrival{transform-style:preserve-3d}}
+
+@media(prefers-reduced-motion:no-preference){.wf-arrived{animation-delay:var(--wf-reveal-delay,0ms)}.wf-home-main .wf-bridge.wf-arrived{animation:wf-section-reveal .52s var(--wf-ease) both;animation-delay:var(--wf-reveal-delay,0ms)}}

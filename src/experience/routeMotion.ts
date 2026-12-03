@@ -17,7 +17,8 @@ export function useRouteMotion(page:Page,commitPage:(p:Page)=>void){
    if(!old?.animate){enter();return}const a=old.animate([{opacity:1,translate:'0 0',filter:'blur(0px)'},{opacity:0,translate:'0 -10px',filter:'blur(4px)'}],{duration:160,easing:'ease-in',fill:'forwards'});animation.current=a;void a.finished.then(()=>{a.cancel();enter()},()=>{})
   }
   if(!supportsNativeRoute(navigator.userAgent,typeof document.startViewTransition==='function')){fallback();return}
-  const root=document.documentElement;root.dataset.wfRouteMotion='native';root.dataset.wfMorph=intent==='hero-create'&&page==='inicio'&&next==='precificar'?'hero-create':page!=='inicio'&&next!=='inicio'?'internal':'scene'
+  const source=intent==='hero-create'&&page==='inicio'&&next==='precificar'?document.querySelector<HTMLElement>('.wf-chapter-0:not([inert]) .wf-create-anchor'):null
+  const root=document.documentElement;root.dataset.wfRouteMotion='native';root.dataset.wfMorph=source&&source.getBoundingClientRect().width>0?'hero-create':page!=='inicio'&&next!=='inicio'?'internal':'scene'
   try{const t=document.startViewTransition(commit);transition.current=t;void t.finished.catch(()=>{}).finally(()=>{if(epoch.current===generation){transition.current=null;cleanup();focus()}})}catch{cleanup();fallback()}
  }
 }
