@@ -38,3 +38,5 @@
 - Página inicial com narrativa animada, marca, navegação flutuante e indicador de página; base editorial para refinamento.
 
 - Reconstrução da hero com narrativa contínua V11, marca em profundidade, trilhos e gráfico, movimento em janela normal e layout adaptativo.
+
+- Refinamento visual, tipografia local Inter/Anton, profundidade da marca, navegação morph, fades adaptativos, controle de rolagem e créditos.
