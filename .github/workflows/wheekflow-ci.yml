@@ -39,5 +39,7 @@ jobs:
         run: npm run build
       - name: Verificar artefatos estáticos
         run: npm run check:build
+      - name: Testar HTTP do build local
+        run: npm run test:preview
       - name: Auditar dependências
         run: npm audit --audit-level=high

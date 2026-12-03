@@ -46,3 +46,5 @@
 - Acabamento V11: assinatura ORÇAMENTOS, navbar/rodapé glass, transições compartilhadas e profundidade leve da marca; rolagem Lenis opcional.
 
 - Navegação jurídica compartilhada com fallback HTML, indicador morph, README editorial e verificação de artefatos do build.
+
+- Homologação B19: aceite visual, inventário de dependências, avisos de terceiros e smoke HTTP do build.

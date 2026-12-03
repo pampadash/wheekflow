@@ -13,7 +13,7 @@
 
 O WHEEKFLOW é uma aplicação web para precificação e elaboração de orçamentos de design gráfico, web design e serviços correlatos. Combina uma experiência editorial responsiva com cálculo exato de valores, histórico de versões e emissão local de PDF.
 
-> **Estado (02/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 54/54 e build aprovado no commit `68aba9d`. B17 recebeu aceite visual qualitativo; B18 está em revisão. CI efetiva, homologação integrada, PDF multipágina, fechamento jurídico, hospedagem e publicação pendentes.
+> **Estado (02/12/2026):** desenvolvimento 0.1.0, ainda não lançado. Última suíte integral reportada: 54/54 e build aprovado no commit `68aba9d`. B17 recebeu aceite visual qualitativo; B18 aprovado integralmente pelo responsável; B19 em homologação técnica. CI efetiva, homologação integrada, PDF multipágina, fechamento jurídico, hospedagem e publicação pendentes.
 
 ## O que você pode fazer
 
@@ -101,3 +101,6 @@ O build MPA deve servir as quatro entradas HTML diretamente. Configure `WHEEKFLO
 <div align="center"><strong>WHEEKFLOW · ORÇAMENTOS</strong><br />Do valor à proposta.</div>
 
 O comando `npm run check:release` é um gate técnico adicional: exige a origem HTTPS e rejeita minutas marcadas como não vigentes. Não dispara deploy.
+
+## Dependências e hospedagem
+[Inventário de licenças](docs/dependencias.md) · [Alternativas gratuitas de hospedagem](docs/hospedagem.md). O build gera `third-party-notices.txt` com avisos dos pacotes instalados. `npm run validate` também testa as respostas HTTP do preview local, sem publicar o site.

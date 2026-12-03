@@ -30,3 +30,6 @@ Validar PNGs de compartilhamento, resposta HTTP das três rotas, contraste real 
 
 ## B18
 Verificar assinatura ORÇAMENTOS, expansão da navbar, indicador e foco horizontal, rodapé flutuante, troca jurídica sem remontar navbar, histórico voltar/avançar e links diretos /?pagina=..., CTA hero→título e cliques consecutivos (incluindo WebKit fallback), profundidade de duas lâminas e Lenis opcional. Executar npm run validate e npm run preview; conferir artefatos MPA e dados fictícios. Consultar docs/pre-lancamento.md para gates.
+
+## B19
+Aceite visual integral B18 registrado. Executar npm run validate (inclui HTTP preview, arquivos e 404) e npm audit; verificar avisos de terceiros em dist/third-party-notices.txt. Homologar PDF e migração v3 com dados fictícios. CI 47015260012 skipped, não verde. Escolher provedor, origem e canal de contato, revisar minutas e confirmar licença própria.

@@ -5,14 +5,14 @@ Data: 02/12/2026. Estado: desenvolvimento, PR #2 aberto. Nenhuma autorização d
 | Gate | Estado / evidência |
 | --- | --- |
 | Funcionalidade e cálculo | 54/54 testes no head 68aba9d (relato do responsável). B17/B18 ainda não executados integralmente. |
-| Interface V11 | B17 aceito qualitativamente; B18 em revisão, ambos temas e mobile pendentes. |
+| Interface V11 | B18 aprovado integralmente pelo responsável em 02/12/2026; aceite visual registrado. Homologação técnica e de acessibilidade permanece separada. |
 | Build estático | MPA e verificador automatizado preparados; executar npm run validate e npm run preview. |
 | Segurança | Auditoria npm anterior sem vulnerabilidades no escopo reportado; repetir no lockfile atual. Revisar CSP/cabeçalhos conforme host. |
 | Acessibilidade | Seis pares de contraste B17 aprovados matematicamente; teclado, foco, estados, redução e contraste real ainda pendentes. |
 | PDF e dados | Confirmar PDF direto multipágina real, migração V3, restauração e concorrência. |
 | Jurídico | Minutas não vigentes. Confirmar responsável/canal, hospedagem, logs, retenção, transferências e revisão de conteúdo. |
 | Hospedagem/SEO | Confirmar serviço gratuito e origem HTTPS; validar robots/sitemap/OG/canonical, rotas e ausência de custos. |
-| CI | Job condicionado à franquia; exigir execução verde real no SHA exato. |
+| CI | Execução 47015260012 no SHA 74edc5f consta skipped; confirmar franquia e orçamento antes de ativar. Exigir execução verde real no SHA exato. |
 | Release | Confirmar versão inicial, licença, integração e tag após todos os gates e autorização. |
 
 ## Sequência curta
@@ -26,3 +26,5 @@ Data: 02/12/2026. Estado: desenvolvimento, PR #2 aberto. Nenhuma autorização d
 Não usar dados reais durante a homologação. Não confundir build local com deploy nem inspeção com teste executado.
 
 Antes do deploy, com origem real configurada e minutas revisadas, execute npm run check:release. O gate recusa ausência de origem ou marcadores de minuta. Não substitui aprovação legal, CI ou autorização de publicação.
+
+B19: validate inclui smoke HTTP do preview, avisos de terceiros gerados no build. Revisar docs/dependencias.md e docs/hospedagem.md. Recomendação de Cloudflare Workers Static Assets Free ainda não autorizada. Não publicar minutas.

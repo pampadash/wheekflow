@@ -8,13 +8,14 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/dependency-notices.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "check:build": "node scripts/check-build.mjs",
-    "validate": "npm test && npm run build && npm run check:build",
-    "check:release": "node scripts/check-build.mjs --release"
+    "validate": "npm test && npm run build && npm run check:build && npm run test:preview",
+    "check:release": "node scripts/check-build.mjs --release",
+    "test:preview": "node scripts/smoke-preview.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
